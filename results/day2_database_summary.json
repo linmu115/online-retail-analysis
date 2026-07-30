@@ -1,0 +1,21 @@
+{
+  "database": "data\\processed\\online_retail.db",
+  "raw_rows": 541909,
+  "effective_sales_lines": 524878,
+  "effective_orders": 19960,
+  "cancelled_orders": 3836,
+  "effective_revenue_gbp": 10642110.8,
+  "invoice_grain_observations": {
+    "multi_customer_orders": 0,
+    "multi_country_orders": 0,
+    "multi_timestamp_orders": 42,
+    "timestamp_policy": "use the earliest line timestamp per invoice"
+  },
+  "checks": {
+    "raw_rows_match_source": true,
+    "order_grain_unique": true,
+    "effective_lines_obey_rules": true,
+    "order_and_line_revenue_reconcile": true,
+    "customer_and_country_unique_within_invoice": true
+  }
+}

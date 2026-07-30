@@ -1,0 +1,6 @@
+﻿step_order,step_name,retained_rows,removed_from_previous_step,rule_description
+1,raw_rows,541909,0,原始 Excel 明细行，不做修改
+2,after_exact_deduplication,536641,5268,八个业务字段完全相同的明细仅保留 source_row_id 最小的一条
+3,after_cancelled_invoice_exclusion,527390,9251,订单号以 C 开头的取消明细不进入有效销售
+4,after_non_positive_quantity_exclusion,526054,1336,非取消订单中 Quantity <= 0 的明细不进入有效销售
+5,effective_sales_lines,524878,1176,再排除 UnitPrice <= 0；缺失客户 ID 仍可进入销售 KPI

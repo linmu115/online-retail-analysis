@@ -9,7 +9,7 @@
 | 阶段 | 内容 | 状态 |
 |---|---|---|
 | 第 1 天 | 数据理解、字段字典、质量概览、指标口径 | 已完成 |
-| 第 2 天 | SQLite 数据库、清洗视图、订单宽表 | 待完成 |
+| 第 2 天 | SQLite 数据库、清洗视图、订单宽表 | 已完成 |
 | 第 3 天 | 核心 KPI、贡献分析、月度异常拆解 | 待完成 |
 | 第 4 天 | Cohort 留存与复购 | 待完成 |
 | 第 5 天 | RFM 客户分群 | 待完成 |
@@ -85,10 +85,30 @@ UCI 页面展示“Has Missing Values? No”，但下载文件的实测结果显
 - [`results/day1_column_profile.csv`](results/day1_column_profile.csv)
 - [`results/day1_issue_summary.csv`](results/day1_issue_summary.csv)
 
+## 第 2 天清洗结果
+
+| 清洗步骤 | 保留行数 | 本步移除 |
+|---|---:|---:|
+| 原始明细 | 541,909 | 0 |
+| 完全重复明细去重 | 536,641 | 5,268 |
+| 排除取消订单明细 | 527,390 | 9,251 |
+| 排除非正数量 | 526,054 | 1,336 |
+| 排除非正单价 | 524,878 | 1,176 |
+
+有效明细汇总为 19,960 个有效订单，销售额为 £10,642,110.80；另有 3,836 个取消订单。订单和明细销售额已对账。订单内客户与国家均无冲突；42 个订单包含多个明细时间戳，订单时间统一取最早明细时间。
+
+实现与证据：
+
+- [`sql/01_schema.sql`](sql/01_schema.sql)：原始表及索引
+- [`sql/02_cleaning.sql`](sql/02_cleaning.sql)：清洗视图、订单表、取消表及审计表
+- [`results/day2_cleaning_audit.csv`](results/day2_cleaning_audit.csv)
+- [`results/day2_database_summary.json`](results/day2_database_summary.json)
+
 ## 快速开始
 
 ```powershell
 python scripts/01_data_understanding.py
+python scripts/02_build_database.py
 ```
 
 脚本默认读取 `data/raw/Online Retail.xlsx`，并在 `results/` 生成可审计的数据质量结果。
