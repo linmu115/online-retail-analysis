@@ -1,0 +1,23 @@
+# Source data is downloaded locally and is intentionally not versioned.
+data/raw/*
+!data/raw/.gitkeep
+
+# Rebuildable data products.
+data/processed/*.db
+data/processed/*.sqlite
+data/processed/*.csv
+
+# Python and notebook caches.
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Local environments and editor files.
+.venv/
+.env
+.DS_Store
+Thumbs.db
+
+# Temporary rendering files.
+tmp/
+

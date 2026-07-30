@@ -1,0 +1,53 @@
+{
+  "source": {
+    "dataset": "UCI Online Retail",
+    "file": "Online Retail.xlsx",
+    "sha256": "43465a06f2ccf7c8b5bd2892bc7defb52f97487934fe93b16ae4c3936424676d",
+    "sheet": "Online Retail"
+  },
+  "shape": {
+    "rows": 541909,
+    "columns": 8,
+    "expected_columns": [
+      "InvoiceNo",
+      "StockCode",
+      "Description",
+      "Quantity",
+      "InvoiceDate",
+      "UnitPrice",
+      "CustomerID",
+      "Country"
+    ],
+    "unexpected_columns": []
+  },
+  "coverage": {
+    "invoice_date_min": "2010-12-01T08:26:00",
+    "invoice_date_max": "2011-12-09T12:50:00",
+    "distinct_invoices": 25900,
+    "distinct_stock_codes": 4070,
+    "distinct_identified_customers": 4372,
+    "countries": 38
+  },
+  "quality": {
+    "exact_duplicate_rows_removed_keep_first": 5268,
+    "cancelled_line_items": 9288,
+    "cancelled_invoices": 3836,
+    "missing_customer_id_rows": 135080,
+    "missing_description_rows": 1454,
+    "quantity_non_positive_rows": 10624,
+    "unit_price_non_positive_rows": 2517
+  },
+  "positive_line_revenue_gbp": {
+    "count": 530104,
+    "min": 0.001,
+    "p25": 3.75,
+    "median": 9.9,
+    "p75": 17.700000000000003,
+    "p95": 59.699999999999996,
+    "p99": 183.6,
+    "max": 168469.6,
+    "iqr_upper_fence": 38.62500000000001,
+    "rows_above_iqr_upper_fence": 42651,
+    "policy": "flag for review; do not automatically delete or winsorize"
+  }
+}

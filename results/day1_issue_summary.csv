@@ -1,0 +1,12 @@
+﻿check,row_or_invoice_count
+exact_duplicate_rows_affected,10147
+exact_duplicate_rows_removed_keep_first,5268
+cancelled_line_items,9288
+cancelled_invoices,3836
+missing_customer_id_rows,135080
+missing_description_rows,1454
+quantity_non_positive_rows,10624
+unit_price_non_positive_rows,2517
+unit_price_zero_rows,2515
+unit_price_negative_rows,2
+positive_line_revenue_above_iqr_upper_rows,42651
