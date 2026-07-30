@@ -1,0 +1,39 @@
+﻿country,all_identifiable_orders,cancelled_orders,cancellation_rate
+United Kingdom,23494,3372,0.143526
+Germany,603,146,0.242123
+EIRE,360,72,0.2
+France,461,69,0.149675
+Belgium,119,21,0.176471
+Switzerland,74,20,0.27027
+Italy,55,17,0.309091
+Spain,105,15,0.142857
+Portugal,71,13,0.183099
+Australia,69,12,0.173913
+Sweden,46,10,0.217391
+Japan,28,9,0.321429
+Finland,48,7,0.145833
+Channel Islands,33,7,0.212121
+Netherlands,101,6,0.059406
+Poland,24,5,0.208333
+Malta,10,5,0.5
+Norway,40,4,0.1
+Hong Kong,15,4,0.266667
+Cyprus,20,4,0.2
+Singapore,10,3,0.3
+Denmark,21,3,0.142857
+Czech Republic,5,3,0.6
+USA,7,2,0.285714
+Austria,19,2,0.105263
+Saudi Arabia,2,1,0.5
+Israel,9,1,0.111111
+Greece,6,1,0.166667
+European Community,5,1,0.2
+Bahrain,4,1,0.25
+Unspecified,13,0,0.0
+United Arab Emirates,3,0,0.0
+RSA,1,0,0.0
+Lithuania,4,0,0.0
+Lebanon,1,0,0.0
+Iceland,7,0,0.0
+Canada,6,0,0.0
+Brazil,1,0,0.0

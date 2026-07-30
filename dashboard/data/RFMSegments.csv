@@ -1,0 +1,8 @@
+﻿rfm_segment,customer_count,customer_share,revenue_gbp,revenue_share,average_recency_days,average_frequency_orders,average_monetary_gbp,repeat_customers,repeat_purchase_rate,cancelled_orders,effective_orders,customer_order_cancellation_rate,segment_sort_order
+Champions,896,0.206547,5634257.81,0.633974,12.51,11.59,6288.23,896,1.0,2183,10383,0.173723,1
+Loyal,389,0.089673,855648.12,0.096279,38.66,5.82,2199.61,389,1.0,421,2265,0.156739,2
+Potential,474,0.109267,573687.17,0.064552,16.59,2.42,1210.31,474,1.0,200,1148,0.148368,3
+New Customers,230,0.05302,74188.86,0.008348,19.07,1.0,322.56,0,0.0,22,230,0.087302,4
+High Value At Risk,532,0.122637,963814.86,0.10845,142.73,3.7,1811.68,479,0.900376,366,1966,0.156947,5
+Needs Attention,591,0.136238,383383.21,0.043139,51.33,1.71,648.7,301,0.509306,162,1008,0.138462,6
+Hibernating,1226,0.282619,402228.86,0.045259,211.2,1.25,328.08,306,0.249592,264,1532,0.146993,7

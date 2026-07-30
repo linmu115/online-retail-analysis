@@ -1,0 +1,49 @@
+{
+  "name": "Online Retail Portfolio",
+  "dataColors": [
+    "#2F6BFF",
+    "#D6A334",
+    "#E8872B",
+    "#788B42",
+    "#C75B7A"
+  ],
+  "background": "#F6F8FB",
+  "foreground": "#1F2937",
+  "tableAccent": "#2F6BFF",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "title": [
+          {
+            "show": true,
+            "fontFace": "Microsoft YaHei",
+            "fontSize": 12,
+            "fontColor": {
+              "solid": {
+                "color": "#1F2937"
+              }
+            },
+            "alignment": "left"
+          }
+        ],
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": false
+          }
+        ]
+      }
+    }
+  }
+}
+

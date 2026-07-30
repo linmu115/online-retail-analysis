@@ -1,0 +1,145 @@
+{
+  "pages": [
+    {
+      "name": "经营总览",
+      "image": "overview.png"
+    },
+    {
+      "name": "客户价值与留存",
+      "image": "customer.png"
+    },
+    {
+      "name": "市场、商品与取消",
+      "image": "market_product.png"
+    }
+  ],
+  "power_bi_tables": {
+    "FactOrders": {
+      "file": "FactOrders.csv",
+      "rows": 19960,
+      "columns": [
+        "invoice_no",
+        "invoice_date",
+        "invoice_month",
+        "customer_key",
+        "country",
+        "line_item_count",
+        "distinct_product_count",
+        "units",
+        "revenue_gbp"
+      ]
+    },
+    "DimCustomers": {
+      "file": "DimCustomers.csv",
+      "rows": 4338,
+      "columns": [
+        "customer_key",
+        "primary_country",
+        "country_count",
+        "snapshot_date",
+        "recency_days",
+        "frequency_orders",
+        "monetary_gbp",
+        "first_order_at",
+        "last_order_at",
+        "recency_score",
+        "frequency_score",
+        "monetary_score",
+        "rfm_code",
+        "rfm_segment"
+      ]
+    },
+    "MonthlyKPI": {
+      "file": "MonthlyKPI.csv",
+      "rows": 13,
+      "columns": [
+        "invoice_month",
+        "revenue_gbp",
+        "order_count",
+        "average_order_value_gbp",
+        "active_customers",
+        "anonymous_orders",
+        "units",
+        "is_complete_month",
+        "revenue_change_gbp",
+        "revenue_change_rate"
+      ]
+    },
+    "CountrySummary": {
+      "file": "CountrySummary.csv",
+      "rows": 38,
+      "columns": [
+        "country",
+        "market_scope",
+        "revenue_gbp",
+        "order_count",
+        "active_customers",
+        "units",
+        "revenue_share",
+        "revenue_rank"
+      ]
+    },
+    "ProductSummary": {
+      "file": "ProductSummary.csv",
+      "rows": 3922,
+      "columns": [
+        "stock_code",
+        "description",
+        "product_type",
+        "revenue_gbp",
+        "order_count",
+        "active_customers",
+        "units",
+        "revenue_share",
+        "revenue_rank"
+      ]
+    },
+    "CohortRetention": {
+      "file": "CohortRetention.csv",
+      "rows": 78,
+      "columns": [
+        "cohort_month",
+        "month_number",
+        "activity_month",
+        "cohort_size",
+        "retained_customers",
+        "retention_rate"
+      ]
+    },
+    "RFMSegments": {
+      "file": "RFMSegments.csv",
+      "rows": 7,
+      "columns": [
+        "rfm_segment",
+        "customer_count",
+        "customer_share",
+        "revenue_gbp",
+        "revenue_share",
+        "average_recency_days",
+        "average_frequency_orders",
+        "average_monetary_gbp",
+        "repeat_customers",
+        "repeat_purchase_rate",
+        "cancelled_orders",
+        "effective_orders",
+        "customer_order_cancellation_rate",
+        "segment_sort_order"
+      ]
+    },
+    "CancellationCountry": {
+      "file": "CancellationCountry.csv",
+      "rows": 38,
+      "columns": [
+        "country",
+        "all_identifiable_orders",
+        "cancelled_orders",
+        "cancellation_rate"
+      ]
+    }
+  },
+  "power_bi_install_verified": {
+    "package": "Microsoft PowerBI Desktop (x64)",
+    "version": "2.156.951.0"
+  },
+  "customer_identifiers_anonymized": true
+}

@@ -1,0 +1,52 @@
+-- Core order measures
+Total Revenue =
+SUM ( FactOrders[revenue_gbp] )
+
+Order Count =
+DISTINCTCOUNT ( FactOrders[invoice_no] )
+
+Average Order Value =
+DIVIDE ( [Total Revenue], [Order Count] )
+
+Identified Customers =
+CALCULATE (
+    DISTINCTCOUNT ( FactOrders[customer_key] ),
+    FactOrders[customer_key] <> "ANONYMOUS"
+)
+
+-- Customer measures
+Repeat Customers =
+CALCULATE (
+    DISTINCTCOUNT ( DimCustomers[customer_key] ),
+    DimCustomers[frequency_orders] >= 2
+)
+
+Repeat Purchase Rate =
+DIVIDE ( [Repeat Customers], DISTINCTCOUNT ( DimCustomers[customer_key] ) )
+
+Champions Revenue Share =
+CALCULATE (
+    SUM ( DimCustomers[monetary_gbp] ),
+    DimCustomers[rfm_segment] = "Champions"
+)
+    / SUM ( DimCustomers[monetary_gbp] )
+
+High Value At Risk Customers =
+CALCULATE (
+    DISTINCTCOUNT ( DimCustomers[customer_key] ),
+    DimCustomers[rfm_segment] = "High Value At Risk"
+)
+
+-- Cohort and cancellation measures
+Cohort Retention =
+DIVIDE (
+    SUM ( CohortRetention[retained_customers] ),
+    SUM ( CohortRetention[cohort_size] )
+)
+
+Cancellation Rate =
+DIVIDE (
+    SUM ( CancellationCountry[cancelled_orders] ),
+    SUM ( CancellationCountry[all_identifiable_orders] )
+)
+

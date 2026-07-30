@@ -13,7 +13,7 @@
 | 第 3 天 | 核心 KPI、贡献分析、月度异常拆解 | 已完成 |
 | 第 4 天 | Cohort 留存与复购 | 已完成 |
 | 第 5 天 | RFM 客户分群 | 已完成 |
-| 第 6 天 | 三页业务看板与结论 | 待完成 |
+| 第 6 天 | 三页业务看板与结论 | 已完成 |
 | 第 7 天 | Notebook、完整文档、一页 PDF 与最终验收 | 待完成 |
 
 ## 业务问题
@@ -150,6 +150,28 @@ UCI 页面展示“Has Missing Values? No”，但下载文件的实测结果显
 - [`results/day5_findings.md`](results/day5_findings.md)
 - [`results/day5_rfm_summary.json`](results/day5_rfm_summary.json)
 
+## 第 6 天看板与建议
+
+三页静态预览已经过视觉检查：
+
+- [经营总览](dashboard/overview.png)
+- [客户价值与留存](dashboard/customer.png)
+- [市场、商品与取消](dashboard/market_product.png)
+
+Power BI Desktop x64 `2.156.951.0` 已安装。仓库提供 8 张可直接导入的数据表、DAX 度量值、主题、逐页字段映射和验收步骤；由于当前桌面控制连接不可用，不提交未经 Power BI 实际打开验证的伪造 `.pbix`。
+
+三项优先业务动作：
+
+1. 优先召回 532 名 High Value At Risk，而不是对 1,226 名低价值沉睡客户投入高成本人工运营。
+2. 围绕首购后第 1-3 月约 24%-27% 的留存窗口，对 Potential 和 New Customers 建立生命周期触达。
+3. 保护 Champions 的订单体验，并用订单数、客户数约束商品畅销判断，隔离 `23843` 的单一大单异常。
+
+实现与完整说明：
+
+- [`dashboard/README.md`](dashboard/README.md)
+- [`dashboard/power_bi_build_guide.md`](dashboard/power_bi_build_guide.md)
+- [`results/day6_dashboard_findings.md`](results/day6_dashboard_findings.md)
+
 ## 快速开始
 
 ```powershell
@@ -158,6 +180,7 @@ python scripts/02_build_database.py
 python scripts/03_run_kpis.py
 python scripts/04_run_retention.py
 python scripts/05_run_rfm.py
+python scripts/06_build_dashboard.py
 ```
 
 脚本默认读取 `data/raw/Online Retail.xlsx`，并在 `results/` 生成可审计的数据质量结果。
