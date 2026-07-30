@@ -1,0 +1,39 @@
+﻿country,market_scope,revenue_gbp,order_count,active_customers,units,revenue_share,revenue_rank
+United Kingdom,domestic,9001744.09,18019,3920,4646906,0.845861,1
+Netherlands,cross_border,285446.34,94,9,200361,0.026822,2
+EIRE,cross_border,283140.52,288,3,147007,0.026606,3
+Germany,cross_border,228678.4,457,94,119154,0.021488,4
+France,cross_border,209625.37,392,87,112060,0.019698,5
+Australia,cross_border,138453.81,57,9,83891,0.01301,6
+Spain,cross_border,61558.56,90,30,27933,0.005784,7
+Switzerland,cross_border,57067.6,54,21,30617,0.005362,8
+Belgium,cross_border,41196.34,98,25,23237,0.003871,9
+Sweden,cross_border,38367.83,36,8,36078,0.003605,10
+Japan,cross_border,37416.37,19,8,26016,0.003516,11
+Norway,cross_border,36165.44,36,10,19336,0.003398,12
+Portugal,cross_border,33683.05,58,19,16231,0.003165,13
+Finland,cross_border,22546.08,41,12,10704,0.002119,14
+Singapore,cross_border,21279.29,7,1,5241,0.002,15
+Channel Islands,cross_border,20440.54,26,9,9485,0.001921,16
+Denmark,cross_border,18955.34,18,9,8235,0.001781,17
+Italy,cross_border,17483.24,38,14,8112,0.001643,18
+Hong Kong,cross_border,15483.0,11,0,4713,0.001455,19
+Cyprus,cross_border,13502.85,16,8,6340,0.001269,20
+Austria,cross_border,10198.68,17,11,4881,0.000958,21
+Israel,cross_border,8129.41,8,3,4406,0.000764,22
+Poland,cross_border,7334.65,19,6,3684,0.000689,23
+Greece,cross_border,4760.52,5,4,1557,0.000447,24
+Unspecified,cross_border,4740.94,13,4,3295,0.000445,25
+Iceland,cross_border,4310.0,7,1,2458,0.000405,26
+Canada,cross_border,3666.38,6,4,2763,0.000345,27
+USA,cross_border,3580.39,5,4,2458,0.000336,28
+Malta,cross_border,2725.59,5,2,970,0.000256,29
+United Arab Emirates,cross_border,1902.28,3,2,982,0.000179,30
+Lebanon,cross_border,1693.88,1,1,386,0.000159,31
+Lithuania,cross_border,1661.06,4,1,652,0.000156,32
+European Community,cross_border,1300.25,4,1,499,0.000122,33
+Brazil,cross_border,1143.6,1,1,356,0.000107,34
+RSA,cross_border,1002.31,1,1,351,9.4e-05,35
+Czech Republic,cross_border,826.74,2,1,671,7.8e-05,36
+Bahrain,cross_border,754.14,3,2,314,7.1e-05,37
+Saudi Arabia,cross_border,145.92,1,1,80,1.4e-05,38

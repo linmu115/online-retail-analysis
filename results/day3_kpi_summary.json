@@ -1,0 +1,325 @@
+{
+  "period": {
+    "first_month": "2010-12",
+    "last_month": "2011-12",
+    "partial_month": "2011-12",
+    "partial_month_last_observation": "2011-12-09 12:50:00"
+  },
+  "overall": {
+    "revenue_gbp": 10642110.8,
+    "effective_orders": 19960,
+    "average_order_value_gbp": 533.17,
+    "identified_customers": 4338,
+    "identified_customer_revenue_gbp": 8887208.89,
+    "anonymous_or_unidentified_revenue_gbp": 1754901.91,
+    "all_identifiable_invoice_numbers": 25900,
+    "cancelled_orders": 3836,
+    "cancellation_rate": 0.14810810810810812
+  },
+  "highest_complete_revenue_month": {
+    "invoice_month": "2011-11",
+    "revenue_gbp": 1503866.78,
+    "order_count": 2769
+  },
+  "top_countries": [
+    {
+      "country": "United Kingdom",
+      "market_scope": "domestic",
+      "revenue_gbp": 9001744.09,
+      "order_count": 18019,
+      "active_customers": 3920,
+      "units": 4646906,
+      "revenue_share": 0.845861,
+      "revenue_rank": 1
+    },
+    {
+      "country": "Netherlands",
+      "market_scope": "cross_border",
+      "revenue_gbp": 285446.34,
+      "order_count": 94,
+      "active_customers": 9,
+      "units": 200361,
+      "revenue_share": 0.026822,
+      "revenue_rank": 2
+    },
+    {
+      "country": "EIRE",
+      "market_scope": "cross_border",
+      "revenue_gbp": 283140.52,
+      "order_count": 288,
+      "active_customers": 3,
+      "units": 147007,
+      "revenue_share": 0.026606,
+      "revenue_rank": 3
+    },
+    {
+      "country": "Germany",
+      "market_scope": "cross_border",
+      "revenue_gbp": 228678.4,
+      "order_count": 457,
+      "active_customers": 94,
+      "units": 119154,
+      "revenue_share": 0.021488,
+      "revenue_rank": 4
+    },
+    {
+      "country": "France",
+      "market_scope": "cross_border",
+      "revenue_gbp": 209625.37,
+      "order_count": 392,
+      "active_customers": 87,
+      "units": 112060,
+      "revenue_share": 0.019698,
+      "revenue_rank": 5
+    }
+  ],
+  "top_merchandise_products": [
+    {
+      "stock_code": "22423",
+      "description": "REGENCY CAKESTAND 3 TIER",
+      "product_type": "merchandise",
+      "revenue_gbp": 174156.54,
+      "order_count": 1988,
+      "active_customers": 881,
+      "units": 13851,
+      "revenue_share": 0.016365,
+      "revenue_rank": 2
+    },
+    {
+      "stock_code": "23843",
+      "description": "PAPER CRAFT , LITTLE BIRDIE",
+      "product_type": "merchandise",
+      "revenue_gbp": 168469.6,
+      "order_count": 1,
+      "active_customers": 1,
+      "units": 80995,
+      "revenue_share": 0.01583,
+      "revenue_rank": 3
+    },
+    {
+      "stock_code": "85123A",
+      "description": "WHITE HANGING HEART T-LIGHT HOLDER",
+      "product_type": "merchandise",
+      "revenue_gbp": 104462.75,
+      "order_count": 2198,
+      "active_customers": 856,
+      "units": 37641,
+      "revenue_share": 0.009816,
+      "revenue_rank": 4
+    },
+    {
+      "stock_code": "47566",
+      "description": "PARTY BUNTING",
+      "product_type": "merchandise",
+      "revenue_gbp": 99445.23,
+      "order_count": 1685,
+      "active_customers": 708,
+      "units": 18283,
+      "revenue_share": 0.009345,
+      "revenue_rank": 5
+    },
+    {
+      "stock_code": "85099B",
+      "description": "JUMBO BAG RED RETROSPOT",
+      "product_type": "merchandise",
+      "revenue_gbp": 94159.81,
+      "order_count": 2089,
+      "active_customers": 635,
+      "units": 48371,
+      "revenue_share": 0.008848,
+      "revenue_rank": 6
+    }
+  ],
+  "top_customers_anonymized": [
+    {
+      "customer_key": "CUST_7FC4E96281",
+      "primary_country": "Netherlands",
+      "country_count": 1,
+      "revenue_gbp": 280206.02,
+      "order_count": 73,
+      "average_order_value_gbp": 3838.44,
+      "units": 196915,
+      "first_order_at": "2010-12-20 10:09:00",
+      "last_order_at": "2011-12-08 12:12:00",
+      "identified_revenue_share": 0.031529,
+      "revenue_rank": 1
+    },
+    {
+      "customer_key": "CUST_66DFC15824",
+      "primary_country": "United Kingdom",
+      "country_count": 1,
+      "revenue_gbp": 259657.3,
+      "order_count": 60,
+      "average_order_value_gbp": 4327.62,
+      "units": 64124,
+      "first_order_at": "2010-12-07 16:42:00",
+      "last_order_at": "2011-12-09 11:50:00",
+      "identified_revenue_share": 0.029217,
+      "revenue_rank": 2
+    },
+    {
+      "customer_key": "CUST_B127B86A67",
+      "primary_country": "United Kingdom",
+      "country_count": 1,
+      "revenue_gbp": 194390.79,
+      "order_count": 46,
+      "average_order_value_gbp": 4225.89,
+      "units": 69973,
+      "first_order_at": "2010-12-07 09:23:00",
+      "last_order_at": "2011-12-01 13:29:00",
+      "identified_revenue_share": 0.021873,
+      "revenue_rank": 3
+    },
+    {
+      "customer_key": "CUST_17769361BE",
+      "primary_country": "United Kingdom",
+      "country_count": 1,
+      "revenue_gbp": 168472.5,
+      "order_count": 2,
+      "average_order_value_gbp": 84236.25,
+      "units": 80997,
+      "first_order_at": "2011-05-18 09:52:00",
+      "last_order_at": "2011-12-09 09:15:00",
+      "identified_revenue_share": 0.018957,
+      "revenue_rank": 4
+    },
+    {
+      "customer_key": "CUST_4208D22567",
+      "primary_country": "EIRE",
+      "country_count": 1,
+      "revenue_gbp": 143711.17,
+      "order_count": 201,
+      "average_order_value_gbp": 714.98,
+      "units": 80240,
+      "first_order_at": "2010-12-01 14:05:00",
+      "last_order_at": "2011-12-08 15:54:00",
+      "identified_revenue_share": 0.016171,
+      "revenue_rank": 5
+    }
+  ],
+  "largest_complete_month_changes": [
+    {
+      "invoice_month": "2011-11",
+      "previous_month": "2011-10",
+      "revenue_gbp": 1503866.78,
+      "revenue_change_gbp": 352603.05000000005,
+      "revenue_change_rate": 0.30627478379780104,
+      "top_country_drivers": [
+        {
+          "invoice_month": "2011-11",
+          "previous_month": "2011-10",
+          "country": "United Kingdom",
+          "previous_revenue_gbp": 935404.14,
+          "current_revenue_gbp": 1319934.07,
+          "revenue_change_gbp": 384529.93000000005,
+          "share_of_total_change": 1.0905462388938496,
+          "absolute_driver_rank": 1
+        },
+        {
+          "invoice_month": "2011-11",
+          "previous_month": "2011-10",
+          "country": "Netherlands",
+          "previous_revenue_gbp": 40708.65,
+          "current_revenue_gbp": 25874.01,
+          "revenue_change_gbp": -14834.640000000003,
+          "share_of_total_change": -0.042071785822612714,
+          "absolute_driver_rank": 2
+        },
+        {
+          "invoice_month": "2011-11",
+          "previous_month": "2011-10",
+          "country": "Australia",
+          "previous_revenue_gbp": 17150.53,
+          "current_revenue_gbp": 7242.72,
+          "revenue_change_gbp": -9907.809999999998,
+          "share_of_total_change": -0.028099047923720446,
+          "absolute_driver_rank": 3
+        }
+      ]
+    },
+    {
+      "invoice_month": "2011-09",
+      "previous_month": "2011-08",
+      "revenue_gbp": 1056435.19,
+      "revenue_change_gbp": 298593.80999999994,
+      "revenue_change_rate": 0.39400568229726374,
+      "top_country_drivers": [
+        {
+          "invoice_month": "2011-09",
+          "previous_month": "2011-08",
+          "country": "United Kingdom",
+          "previous_revenue_gbp": 606784.93,
+          "current_revenue_gbp": 895098.64,
+          "revenue_change_gbp": 288313.70999999996,
+          "share_of_total_change": 0.965571623872578,
+          "absolute_driver_rank": 1
+        },
+        {
+          "invoice_month": "2011-09",
+          "previous_month": "2011-08",
+          "country": "EIRE",
+          "previous_revenue_gbp": 18344.2,
+          "current_revenue_gbp": 42923.7,
+          "revenue_change_gbp": 24579.499999999996,
+          "share_of_total_change": 0.08231751354791983,
+          "absolute_driver_rank": 2
+        },
+        {
+          "invoice_month": "2011-09",
+          "previous_month": "2011-08",
+          "country": "Australia",
+          "previous_revenue_gbp": 22489.2,
+          "current_revenue_gbp": 5106.73,
+          "revenue_change_gbp": -17382.47,
+          "share_of_total_change": -0.0582144351887268,
+          "absolute_driver_rank": 3
+        }
+      ]
+    },
+    {
+      "invoice_month": "2011-05",
+      "previous_month": "2011-04",
+      "revenue_gbp": 769296.61,
+      "revenue_change_gbp": 232328.12,
+      "revenue_change_rate": 0.43266620728527294,
+      "top_country_drivers": [
+        {
+          "invoice_month": "2011-05",
+          "previous_month": "2011-04",
+          "country": "United Kingdom",
+          "previous_revenue_gbp": 475677.63,
+          "current_revenue_gbp": 638104.89,
+          "revenue_change_gbp": 162427.26,
+          "share_of_total_change": 0.6991287150259728,
+          "absolute_driver_rank": 1
+        },
+        {
+          "invoice_month": "2011-05",
+          "previous_month": "2011-04",
+          "country": "Netherlands",
+          "previous_revenue_gbp": 2976.56,
+          "current_revenue_gbp": 29185.88,
+          "revenue_change_gbp": 26209.32,
+          "share_of_total_change": 0.11281165620416504,
+          "absolute_driver_rank": 2
+        },
+        {
+          "invoice_month": "2011-05",
+          "previous_month": "2011-04",
+          "country": "Germany",
+          "previous_revenue_gbp": 12315.54,
+          "current_revenue_gbp": 25734.7,
+          "revenue_change_gbp": 13419.16,
+          "share_of_total_change": 0.0577595170141264,
+          "absolute_driver_rank": 3
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "monthly_revenue_reconciles_to_order_mart": true,
+    "country_revenue_reconciles": true,
+    "country_anomaly_decomposition_reconciles": true,
+    "customer_exports_are_anonymized": true
+  }
+}

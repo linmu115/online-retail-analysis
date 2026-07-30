@@ -10,7 +10,7 @@
 |---|---|---|
 | 第 1 天 | 数据理解、字段字典、质量概览、指标口径 | 已完成 |
 | 第 2 天 | SQLite 数据库、清洗视图、订单宽表 | 已完成 |
-| 第 3 天 | 核心 KPI、贡献分析、月度异常拆解 | 待完成 |
+| 第 3 天 | 核心 KPI、贡献分析、月度异常拆解 | 已完成 |
 | 第 4 天 | Cohort 留存与复购 | 待完成 |
 | 第 5 天 | RFM 客户分群 | 待完成 |
 | 第 6 天 | 三页业务看板与结论 | 待完成 |
@@ -104,11 +104,28 @@ UCI 页面展示“Has Missing Values? No”，但下载文件的实测结果显
 - [`results/day2_cleaning_audit.csv`](results/day2_cleaning_audit.csv)
 - [`results/day2_database_summary.json`](results/day2_database_summary.json)
 
+## 第 3 天 KPI 摘要
+
+- 有效销售额 £10,642,110.80，19,960 个有效订单，客单价 £533.17。
+- 4,338 个可识别客户贡献 £8,887,208.89；无法归属客户的销售额占 16.49%。
+- 取消订单号率为 14.81%，仅代表带 `C` 标记的订单号比例，不等同于退款完成率。
+- 英国贡献 84.59% 的销售额，月度净变化高度受英国市场驱动。
+- 2011-11 是最高完整月（£1,503,866.78），较 10 月增长 30.63%；英国增加 £384,529.93，其他市场的负向变化抵消了一部分增量。
+- 2011-12 只有前 9 天，不与完整月份直接比较。
+- 商品 `23843` 的 £168,469.60 来自单一客户的单一大单，保留在总额中但不视为稳定畅销证据。
+
+实现与完整发现：
+
+- [`sql/03_kpi.sql`](sql/03_kpi.sql)
+- [`results/day3_findings.md`](results/day3_findings.md)
+- [`results/day3_kpi_summary.json`](results/day3_kpi_summary.json)
+
 ## 快速开始
 
 ```powershell
 python scripts/01_data_understanding.py
 python scripts/02_build_database.py
+python scripts/03_run_kpis.py
 ```
 
 脚本默认读取 `data/raw/Online Retail.xlsx`，并在 `results/` 生成可审计的数据质量结果。
