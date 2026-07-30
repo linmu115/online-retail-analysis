@@ -1,0 +1,98 @@
+/// One row per valid invoice/order; anonymous orders are retained.
+table FactOrders
+	lineageTag: fb5f1cbd-7450-437b-a6cd-c1cfbc9ca72c
+
+	/// Valid-order revenue in GBP for the active order filters.
+	measure 'Total Revenue' = SUM ( FactOrders[revenue_gbp] )
+		formatString: £#,0.00;(£#,0.00)
+		displayFolder: 经营 KPI
+		lineageTag: 971b98f1-4835-473a-99c2-8e0ec0facc39
+
+	/// Distinct valid invoice/order count.
+	measure 'Order Count' = DISTINCTCOUNT ( FactOrders[invoice_no] )
+		formatString: #,0
+		displayFolder: 经营 KPI
+		lineageTag: df402db2-1b08-4752-805e-14245ebcc310
+
+	measure 'Average Order Value' = DIVIDE ( [Total Revenue], [Order Count] )
+		formatString: £#,0.00;(£#,0.00)
+		displayFolder: 经营 KPI
+		lineageTag: 0e413a8e-6b36-4696-9619-d4683aec16d3
+
+	measure 'Identified Customers' = CALCULATE ( DISTINCTCOUNT ( FactOrders[customer_key] ), FactOrders[customer_key] <> "ANONYMOUS" )
+		formatString: #,0
+		displayFolder: 经营 KPI
+		lineageTag: 648c427e-450b-4907-a849-31de0c18f7ad
+
+	column invoice_no
+		dataType: string
+		isNullable: false
+		lineageTag: 7438d5ae-9644-467a-9fd9-3f2719d28e2d
+		summarizeBy: none
+		sourceColumn: invoice_no
+
+	column invoice_date
+		dataType: dateTime
+		isNullable: false
+		formatString: yyyy-MM-dd HH:mm
+		lineageTag: 7bef4a05-f22d-4106-af84-225d8b912577
+		sourceColumn: invoice_date
+
+	column invoice_month
+		dataType: dateTime
+		isNullable: false
+		formatString: yyyy-MM
+		lineageTag: aeb8f145-103d-4c5b-bcc9-e98a253846b6
+		sourceColumn: invoice_month
+
+	column customer_key
+		dataType: string
+		isNullable: false
+		lineageTag: 1bce63ed-bdf7-4421-9580-852855d2ef86
+		summarizeBy: none
+		sourceColumn: customer_key
+
+	column country
+		dataType: string
+		isNullable: false
+		lineageTag: 7807829e-aeac-44f1-a31e-4bb788482c3f
+		summarizeBy: none
+		sourceColumn: country
+
+	column line_item_count
+		dataType: int64
+		isNullable: false
+		formatString: #,0
+		lineageTag: 6ed5c14e-f5b8-462b-a79e-1ff4e4bf3e76
+		sourceColumn: line_item_count
+
+	column distinct_product_count
+		dataType: int64
+		isNullable: false
+		formatString: #,0
+		lineageTag: 57aadbbb-b336-4705-ae11-a21a4f0cf99c
+		sourceColumn: distinct_product_count
+
+	column units
+		dataType: int64
+		isNullable: false
+		formatString: #,0
+		lineageTag: 74cf1e88-6b02-4b21-be41-da6164f0904a
+		sourceColumn: units
+
+	column revenue_gbp
+		dataType: decimal
+		isNullable: false
+		formatString: £#,0.00;(£#,0.00)
+		lineageTag: 4ac6427c-2f01-4716-84a7-fffa50c9312a
+		sourceColumn: revenue_gbp
+
+	partition FactOrders = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:/Internship/online-retail-analysis/dashboard/data/FactOrders.csv"), [Delimiter=",", Columns=9, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"invoice_no", type text}, {"invoice_date", type datetime}, {"invoice_month", type date}, {"customer_key", type text}, {"country", type text}, {"line_item_count", Int64.Type}, {"distinct_product_count", Int64.Type}, {"units", Int64.Type}, {"revenue_gbp", Currency.Type}}, "en-GB")
+				in
+				    Typed

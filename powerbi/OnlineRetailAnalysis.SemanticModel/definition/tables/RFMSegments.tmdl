@@ -1,0 +1,124 @@
+/// One row per RFM segment with customer, revenue and cancellation metrics.
+table RFMSegments
+	lineageTag: 2cd8ecea-a4a6-4efc-b0fe-f8f77a5252e8
+
+	measure 'Customer Share' = SUM ( RFMSegments[customer_share] )
+		formatString: 0.00%
+		displayFolder: RFM
+		lineageTag: 9937ca35-9864-4785-a27c-71749accdcb8
+
+	measure 'Revenue Share' = SUM ( RFMSegments[revenue_share] )
+		formatString: 0.00%
+		displayFolder: RFM
+		lineageTag: 66e4f25d-ae78-4e76-8363-b97250200a61
+
+	column rfm_segment
+		dataType: string
+		isKey
+		isNullable: false
+		lineageTag: f5c81591-e6f7-4293-b2ac-404437e73cbc
+		summarizeBy: none
+		sourceColumn: rfm_segment
+		sortByColumn: segment_sort_order
+
+	column customer_count
+		dataType: int64
+		isNullable: false
+		formatString: #,0
+		lineageTag: 97a78f44-1d8d-4d95-9f13-aa2c0ee4b5c4
+		sourceColumn: customer_count
+
+	column customer_share
+		dataType: double
+		isNullable: false
+		formatString: 0.00%
+		lineageTag: 2ff165c9-ed89-468e-8369-2f4202e28e25
+		sourceColumn: customer_share
+
+	column revenue_gbp
+		dataType: decimal
+		isNullable: false
+		formatString: £#,0.00;(£#,0.00)
+		lineageTag: 8bd15208-493d-40f2-84a5-50e22399aa3f
+		sourceColumn: revenue_gbp
+
+	column revenue_share
+		dataType: double
+		isNullable: false
+		formatString: 0.00%
+		lineageTag: c21e1a16-cd16-4077-bb3b-24df587441cc
+		sourceColumn: revenue_share
+
+	column average_recency_days
+		dataType: double
+		isNullable: false
+		formatString: 0.00
+		lineageTag: 03d9bb38-1e72-40ed-a961-eca51a24c9f6
+		sourceColumn: average_recency_days
+
+	column average_frequency_orders
+		dataType: double
+		isNullable: false
+		formatString: 0.00
+		lineageTag: 482ce68d-7d81-4402-acdc-b40d91963ecf
+		sourceColumn: average_frequency_orders
+
+	column average_monetary_gbp
+		dataType: decimal
+		isNullable: false
+		formatString: £#,0.00;(£#,0.00)
+		lineageTag: f28bb5dd-0291-45d6-acfd-450223add8ee
+		sourceColumn: average_monetary_gbp
+
+	column repeat_customers
+		dataType: int64
+		isNullable: false
+		formatString: #,0
+		lineageTag: fc188a0f-cf89-41fa-9492-14b6dbf85243
+		sourceColumn: repeat_customers
+
+	column repeat_purchase_rate
+		dataType: double
+		isNullable: false
+		formatString: 0.00%
+		lineageTag: 1e7685b8-593e-4565-b6f7-7d036388f5e3
+		sourceColumn: repeat_purchase_rate
+
+	column cancelled_orders
+		dataType: int64
+		isNullable: false
+		formatString: #,0
+		lineageTag: 186b966c-14cb-4266-8dde-da2f76bb992f
+		sourceColumn: cancelled_orders
+
+	column effective_orders
+		dataType: int64
+		isNullable: false
+		formatString: #,0
+		lineageTag: a539a809-146d-4026-be9c-a04fe7f27176
+		sourceColumn: effective_orders
+
+	column customer_order_cancellation_rate
+		dataType: double
+		isNullable: false
+		formatString: 0.00%
+		lineageTag: e8fe5865-7c10-4def-b39d-2dec2f76abc2
+		sourceColumn: customer_order_cancellation_rate
+
+	column segment_sort_order
+		dataType: int64
+		isHidden
+		isNullable: false
+		formatString: 0
+		lineageTag: c5fc96c9-3441-46bb-9f57-d339e080877a
+		sourceColumn: segment_sort_order
+
+	partition RFMSegments = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:/Internship/online-retail-analysis/dashboard/data/RFMSegments.csv"), [Delimiter=",", Columns=14, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"rfm_segment", type text}, {"customer_count", Int64.Type}, {"customer_share", Percentage.Type}, {"revenue_gbp", Currency.Type}, {"revenue_share", Percentage.Type}, {"average_recency_days", type number}, {"average_frequency_orders", type number}, {"average_monetary_gbp", Currency.Type}, {"repeat_customers", Int64.Type}, {"repeat_purchase_rate", Percentage.Type}, {"cancelled_orders", Int64.Type}, {"effective_orders", Int64.Type}, {"customer_order_cancellation_rate", Percentage.Type}, {"segment_sort_order", Int64.Type}}, "en-GB")
+				in
+				    Typed

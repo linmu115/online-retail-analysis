@@ -1,0 +1,47 @@
+/// Shared month dimension for the order fact and monthly KPI aggregate.
+table DimMonth
+	lineageTag: 55d84e6e-2e6c-456f-9be9-5b2a7ca073a8
+
+	column month_start
+		dataType: dateTime
+		isKey
+		isNullable: false
+		formatString: yyyy-MM
+		lineageTag: b0fa08fb-5677-4466-a75d-52f5b3bc9246
+		sourceColumn: month_start
+
+	column month_label
+		dataType: string
+		isNullable: false
+		lineageTag: 68aefadb-d1d9-4970-870b-107dd83a9f0f
+		summarizeBy: none
+		sourceColumn: month_label
+		sortByColumn: month_start
+
+	column is_complete_month
+		dataType: boolean
+		isNullable: false
+		lineageTag: d625e0f4-095c-481d-9ff8-38fde983244f
+		sourceColumn: is_complete_month
+
+	column period_status
+		dataType: string
+		isNullable: false
+		lineageTag: 98ffc1ab-d398-4f06-92f1-cfc391500ae0
+		summarizeBy: none
+		sourceColumn: period_status
+
+	partition DimMonth = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:/Internship/online-retail-analysis/dashboard/data/MonthlyKPI.csv"), [Delimiter=",", Columns=10, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"invoice_month", type date}, {"is_complete_month", type logical}}, "en-GB"),
+				    Selected = Table.SelectColumns(Typed, {"invoice_month", "is_complete_month"}),
+				    Renamed = Table.RenameColumns(Selected, {{"invoice_month", "month_start"}}),
+				    AddedLabel = Table.AddColumn(Renamed, "month_label", each Date.ToText([month_start], "yyyy-MM"), type text),
+				    AddedStatus = Table.AddColumn(AddedLabel, "period_status", each if [is_complete_month] then "完整月" else "部分月", type text),
+				    Reordered = Table.ReorderColumns(AddedStatus, {"month_start", "month_label", "is_complete_month", "period_status"})
+				in
+				    Reordered

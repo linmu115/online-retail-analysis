@@ -1,0 +1,60 @@
+/// Monthly acquisition cohort by months since first purchase.
+table CohortRetention
+	lineageTag: 8f6ee7e5-d0e5-4a36-b70a-8d9f9c0944b0
+
+	measure 'Cohort Retention' = DIVIDE ( SUM ( CohortRetention[retained_customers] ), SUM ( CohortRetention[cohort_size] ) )
+		formatString: 0.00%
+		displayFolder: 留存
+		lineageTag: f9df2f05-8a31-4e97-bf6c-48a1d7d5ec76
+
+	column cohort_month
+		dataType: dateTime
+		isNullable: false
+		formatString: yyyy-MM
+		lineageTag: 3929170f-c547-44b6-b6ab-86bffaa32abd
+		sourceColumn: cohort_month
+
+	column month_number
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		lineageTag: e7fb9392-3b2f-47a0-9b3f-0958364c13fc
+		sourceColumn: month_number
+
+	column activity_month
+		dataType: dateTime
+		isNullable: false
+		formatString: yyyy-MM
+		lineageTag: 56dcbd50-e895-4d1c-ad10-62df92994f3a
+		sourceColumn: activity_month
+
+	column cohort_size
+		dataType: int64
+		isNullable: false
+		formatString: #,0
+		lineageTag: 39be5265-1477-47e9-a2e3-b3c54b249aed
+		sourceColumn: cohort_size
+
+	column retained_customers
+		dataType: int64
+		isNullable: false
+		formatString: #,0
+		lineageTag: 6d6cdbbf-60e4-40c1-baef-735cb8646dbe
+		sourceColumn: retained_customers
+
+	column retention_rate
+		dataType: double
+		isNullable: false
+		formatString: 0.00%
+		lineageTag: 299073c2-2cef-4af1-9113-3a6a497365c5
+		sourceColumn: retention_rate
+
+	partition CohortRetention = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:/Internship/online-retail-analysis/dashboard/data/CohortRetention.csv"), [Delimiter=",", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"cohort_month", type date}, {"month_number", Int64.Type}, {"activity_month", type date}, {"cohort_size", Int64.Type}, {"retained_customers", Int64.Type}, {"retention_rate", Percentage.Type}}, "en-GB")
+				in
+				    Typed

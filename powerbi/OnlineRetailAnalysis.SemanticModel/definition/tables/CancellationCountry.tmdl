@@ -1,0 +1,57 @@
+/// Country-level identifiable order and cancelled order counts for the full observation window.
+table CancellationCountry
+	lineageTag: a362de27-2f87-4a5d-a3a4-0c3a93b37044
+
+	measure 'Identifiable Orders' = SUM ( CancellationCountry[all_identifiable_orders] )
+		formatString: #,0
+		displayFolder: 取消
+		lineageTag: 72acce80-3644-4a6a-a4bb-4c31d0dcf257
+
+	measure 'Cancelled Orders' = SUM ( CancellationCountry[cancelled_orders] )
+		formatString: #,0
+		displayFolder: 取消
+		lineageTag: c54a94bc-ab12-4ac0-82f4-e52b0ee0ecd9
+
+	measure 'Cancellation Rate' = DIVIDE ( [Cancelled Orders], [Identifiable Orders] )
+		formatString: 0.00%
+		displayFolder: 取消
+		lineageTag: d06313c2-63fe-41a5-bee8-6fc951e03852
+
+	column country
+		dataType: string
+		isKey
+		isNullable: false
+		lineageTag: 4d4215ea-b243-4e03-b406-6c60b3c44aa9
+		summarizeBy: none
+		sourceColumn: country
+
+	column all_identifiable_orders
+		dataType: int64
+		isNullable: false
+		formatString: #,0
+		lineageTag: aa80f834-1e6c-4159-8fb6-cc9f74a129da
+		sourceColumn: all_identifiable_orders
+
+	column cancelled_orders
+		dataType: int64
+		isNullable: false
+		formatString: #,0
+		lineageTag: 1962bd07-e7ba-45e7-9db9-8438c2754260
+		sourceColumn: cancelled_orders
+
+	column cancellation_rate
+		dataType: double
+		isNullable: false
+		formatString: 0.00%
+		lineageTag: 432b0af3-813f-4d6d-acad-88803c9b90fd
+		sourceColumn: cancellation_rate
+
+	partition CancellationCountry = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:/Internship/online-retail-analysis/dashboard/data/CancellationCountry.csv"), [Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"country", type text}, {"all_identifiable_orders", Int64.Type}, {"cancelled_orders", Int64.Type}, {"cancellation_rate", Percentage.Type}}, "en-GB")
+				in
+				    Typed

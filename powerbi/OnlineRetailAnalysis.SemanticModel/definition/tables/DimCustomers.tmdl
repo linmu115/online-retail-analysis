@@ -1,0 +1,142 @@
+/// One row per anonymized identifiable customer at the RFM snapshot.
+table DimCustomers
+	lineageTag: 7e0a218a-1683-45dc-9ea1-9968f5d2ebbe
+
+	measure 'Repeat Customers' = CALCULATE ( DISTINCTCOUNT ( DimCustomers[customer_key] ), DimCustomers[frequency_orders] >= 2 )
+		formatString: #,0
+		displayFolder: 客户价值
+		lineageTag: 9dc69f23-d25e-498c-a89a-eff26e1920e3
+
+	measure 'Repeat Purchase Rate' = DIVIDE ( [Repeat Customers], DISTINCTCOUNT ( DimCustomers[customer_key] ) )
+		formatString: 0.00%
+		displayFolder: 客户价值
+		lineageTag: 7230e9ce-0618-4435-b0a1-9a534e6933b8
+
+	measure 'Repeat Customer Revenue' = CALCULATE ( SUM ( DimCustomers[monetary_gbp] ), DimCustomers[frequency_orders] >= 2 )
+		formatString: £#,0.00;(£#,0.00)
+		displayFolder: 客户价值
+		lineageTag: 0ef562ec-2cbb-4e55-a1b0-928d565ffe05
+
+	measure 'Repeat Customer Revenue Share' = DIVIDE ( [Repeat Customer Revenue], SUM ( DimCustomers[monetary_gbp] ) )
+		formatString: 0.00%
+		displayFolder: 客户价值
+		lineageTag: 62ec5f48-c43e-4cf1-aa16-af6fbf833353
+
+	measure 'Champions Revenue Share' = DIVIDE ( CALCULATE ( SUM ( DimCustomers[monetary_gbp] ), DimCustomers[rfm_segment] = "Champions" ), SUM ( DimCustomers[monetary_gbp] ) )
+		formatString: 0.00%
+		displayFolder: 客户价值
+		lineageTag: c5ca1713-71b7-47b8-afa9-9b3134015e76
+
+	measure 'High Value At Risk Customers' = CALCULATE ( DISTINCTCOUNT ( DimCustomers[customer_key] ), DimCustomers[rfm_segment] = "High Value At Risk" )
+		formatString: #,0
+		displayFolder: 客户价值
+		lineageTag: e22f7112-6a8f-4cdc-a606-421cd3d67283
+
+	column customer_key
+		dataType: string
+		isKey
+		isNullable: false
+		lineageTag: c586d849-173f-4b37-9df7-0c7d2c73ebf5
+		summarizeBy: none
+		sourceColumn: customer_key
+
+	column primary_country
+		dataType: string
+		isNullable: false
+		lineageTag: f8efd821-e302-4b1d-8e9f-5425d278a33f
+		summarizeBy: none
+		sourceColumn: primary_country
+
+	column country_count
+		dataType: int64
+		isNullable: false
+		formatString: #,0
+		lineageTag: 05e605b4-58af-4934-964b-16ec105f9f78
+		sourceColumn: country_count
+
+	column snapshot_date
+		dataType: dateTime
+		isNullable: false
+		formatString: yyyy-MM-dd
+		lineageTag: 2c9ae41f-e989-4a1c-ab2e-5cd992e6e258
+		sourceColumn: snapshot_date
+
+	column recency_days
+		dataType: int64
+		isNullable: false
+		formatString: #,0
+		lineageTag: b0172584-4920-4547-9bac-ea46a9814339
+		sourceColumn: recency_days
+
+	column frequency_orders
+		dataType: int64
+		isNullable: false
+		formatString: #,0
+		lineageTag: 76f313bc-12df-4ad4-9f8a-33e7da1dc50c
+		sourceColumn: frequency_orders
+
+	column monetary_gbp
+		dataType: decimal
+		isNullable: false
+		formatString: £#,0.00;(£#,0.00)
+		lineageTag: 0a8fe363-6a62-4721-8352-58e74d556e6c
+		sourceColumn: monetary_gbp
+
+	column first_order_at
+		dataType: dateTime
+		isNullable: false
+		formatString: yyyy-MM-dd
+		lineageTag: acc97110-a38e-43a1-9cac-2143b2946286
+		sourceColumn: first_order_at
+
+	column last_order_at
+		dataType: dateTime
+		isNullable: false
+		formatString: yyyy-MM-dd
+		lineageTag: 0f8d34ec-5647-4d43-880d-8b9a80fd6a05
+		sourceColumn: last_order_at
+
+	column recency_score
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		lineageTag: 2dafbd06-414f-425c-a9a2-4205f84263b0
+		sourceColumn: recency_score
+
+	column frequency_score
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		lineageTag: 3a1c963f-c70a-4ea9-886a-b75431ed7f09
+		sourceColumn: frequency_score
+
+	column monetary_score
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		lineageTag: 538382e3-6990-4f3f-a659-6e9d4e69801b
+		sourceColumn: monetary_score
+
+	column rfm_code
+		dataType: string
+		isNullable: false
+		lineageTag: fa73d61b-2f02-402b-be9b-c842df493381
+		summarizeBy: none
+		sourceColumn: rfm_code
+
+	column rfm_segment
+		dataType: string
+		isNullable: false
+		lineageTag: 576bcf88-0239-47eb-96ff-159e6318e5bd
+		summarizeBy: none
+		sourceColumn: rfm_segment
+
+	partition DimCustomers = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:/Internship/online-retail-analysis/dashboard/data/DimCustomers.csv"), [Delimiter=",", Columns=14, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"customer_key", type text}, {"primary_country", type text}, {"country_count", Int64.Type}, {"snapshot_date", type date}, {"recency_days", Int64.Type}, {"frequency_orders", Int64.Type}, {"monetary_gbp", Currency.Type}, {"first_order_at", type datetime}, {"last_order_at", type datetime}, {"recency_score", Int64.Type}, {"frequency_score", Int64.Type}, {"monetary_score", Int64.Type}, {"rfm_code", type text}, {"rfm_segment", type text}}, "en-GB")
+				in
+				    Typed

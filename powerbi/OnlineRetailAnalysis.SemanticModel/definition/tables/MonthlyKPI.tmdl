@@ -1,0 +1,118 @@
+/// One row per natural month; 2011-12 is a partial month through 9 December.
+table MonthlyKPI
+	lineageTag: efce085d-65d9-4587-9471-fe4f4fd2e8fd
+
+	measure 'Monthly Revenue' = SUM ( MonthlyKPI[revenue_gbp] )
+		formatString: £#,0.00;(£#,0.00)
+		displayFolder: 月度趋势
+		lineageTag: 385fc388-f91c-45fa-b928-f8fa9553d95a
+
+	measure 'Monthly Orders' = SUM ( MonthlyKPI[order_count] )
+		formatString: #,0
+		displayFolder: 月度趋势
+		lineageTag: 5b85e604-e128-4319-a6a3-6b96c4b57888
+
+	measure 'Monthly Revenue MoM %' = MAX ( MonthlyKPI[revenue_change_rate] )
+		formatString: 0.00%
+		displayFolder: 月度趋势
+		lineageTag: 988e0116-d559-483c-81a1-bab379a690d9
+
+	measure 'Complete Month Revenue' = CALCULATE ( [Monthly Revenue], DimMonth[is_complete_month] = TRUE () )
+		formatString: £#,0.00;(£#,0.00)
+		displayFolder: 月度趋势
+		lineageTag: 4d578978-9a0b-4a4d-ba6a-957aa4cdd9cf
+
+	measure 'Partial Month Revenue' = CALCULATE ( [Monthly Revenue], DimMonth[is_complete_month] = FALSE () )
+		formatString: £#,0.00;(£#,0.00)
+		displayFolder: 月度趋势
+		lineageTag: 58ac092a-2f13-4b0e-b858-8a42d324ffda
+
+	/// Orders for complete months only.
+	measure 'Complete Month Orders' = CALCULATE ( [Monthly Orders], DimMonth[is_complete_month] = TRUE () )
+		formatString: #,0
+		displayFolder: Operating Trends
+		lineageTag: 1c3816e1-2261-4b18-aa53-75d73814a922
+
+	/// Orders for partial months only.
+	measure 'Partial Month Orders' = CALCULATE ( [Monthly Orders], DimMonth[is_complete_month] = FALSE () )
+		formatString: #,0
+		displayFolder: Operating Trends
+		lineageTag: 5326f851-a490-4b37-b033-86d1663c33f1
+
+	column invoice_month
+		dataType: dateTime
+		isKey
+		isNullable: false
+		formatString: yyyy-MM
+		lineageTag: 23518393-2984-40d7-8041-4ebdbf358d6c
+		sourceColumn: invoice_month
+
+	column revenue_gbp
+		dataType: decimal
+		isNullable: false
+		formatString: £#,0.00;(£#,0.00)
+		lineageTag: 34b26ba8-476d-4b1a-a695-63770b301f6b
+		sourceColumn: revenue_gbp
+
+	column order_count
+		dataType: int64
+		isNullable: false
+		formatString: #,0
+		lineageTag: eb2be24a-9abe-4809-9dd9-354ca7a981c4
+		sourceColumn: order_count
+
+	column average_order_value_gbp
+		dataType: decimal
+		isNullable: false
+		formatString: £#,0.00;(£#,0.00)
+		lineageTag: d481e1ba-6ed1-434c-90e6-bd7d198ff989
+		sourceColumn: average_order_value_gbp
+
+	column active_customers
+		dataType: int64
+		isNullable: false
+		formatString: #,0
+		lineageTag: 01b010f5-f94f-481d-bc83-1fa7f26367b0
+		sourceColumn: active_customers
+
+	column anonymous_orders
+		dataType: int64
+		isNullable: false
+		formatString: #,0
+		lineageTag: 0ca35485-e0f8-4abd-8921-0fe0dcf003ae
+		sourceColumn: anonymous_orders
+
+	column units
+		dataType: int64
+		isNullable: false
+		formatString: #,0
+		lineageTag: 56dc751f-ddfe-4581-bc7c-66d36dfb9154
+		sourceColumn: units
+
+	column is_complete_month
+		dataType: boolean
+		isNullable: false
+		lineageTag: 7eb0dba9-6705-443e-830d-130641df659c
+		sourceColumn: is_complete_month
+
+	column revenue_change_gbp
+		dataType: decimal
+		formatString: £#,0.00;(£#,0.00)
+		lineageTag: c5d46f84-4887-44a0-83ba-7ea7da77036a
+		sourceColumn: revenue_change_gbp
+
+	column revenue_change_rate
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 7d07286d-ddff-441c-b8c6-914cc2d86330
+		sourceColumn: revenue_change_rate
+
+	partition MonthlyKPI = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:/Internship/online-retail-analysis/dashboard/data/MonthlyKPI.csv"), [Delimiter=",", Columns=10, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"invoice_month", type date}, {"revenue_gbp", Currency.Type}, {"order_count", Int64.Type}, {"average_order_value_gbp", Currency.Type}, {"active_customers", Int64.Type}, {"anonymous_orders", Int64.Type}, {"units", Int64.Type}, {"is_complete_month", type logical}, {"revenue_change_gbp", Currency.Type}, {"revenue_change_rate", Percentage.Type}}, "en-GB")
+				in
+				    Typed

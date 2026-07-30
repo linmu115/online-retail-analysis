@@ -1,0 +1,29 @@
+relationship FactOrders_DimCustomers
+	fromColumn: FactOrders.customer_key
+	toColumn: DimCustomers.customer_key
+
+relationship FactOrders_DimMonth
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactOrders.invoice_month
+	toColumn: DimMonth.month_start
+
+relationship MonthlyKPI_DimMonth
+	joinOnDateBehavior: datePartOnly
+	fromColumn: MonthlyKPI.invoice_month
+	toColumn: DimMonth.month_start
+
+relationship FactOrders_DimCountry
+	fromColumn: FactOrders.country
+	toColumn: DimCountry.country
+
+relationship CountrySummary_DimCountry
+	fromColumn: CountrySummary.country
+	toColumn: DimCountry.country
+
+relationship CancellationCountry_DimCountry
+	fromColumn: CancellationCountry.country
+	toColumn: DimCountry.country
+
+relationship DimCustomers_RFMSegments
+	fromColumn: DimCustomers.rfm_segment
+	toColumn: RFMSegments.rfm_segment

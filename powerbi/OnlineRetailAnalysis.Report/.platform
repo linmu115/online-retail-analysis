@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Online Retail Analysis"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "c181657c-5379-4ae0-b9bc-17989ea1fa91"
+  }
+}
