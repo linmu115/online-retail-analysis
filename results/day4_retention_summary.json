@@ -1,0 +1,103 @@
+{
+  "overall_repeat_purchase": {
+    "identified_customers": 4338,
+    "repeat_customers": 2845,
+    "repeat_purchase_rate": 0.655832,
+    "identified_revenue_gbp": 8887208.89,
+    "repeat_customer_revenue_gbp": 8273219.33,
+    "repeat_customer_revenue_share": 0.930913,
+    "definition": "customer has at least two effective invoices in the observed period"
+  },
+  "weighted_retention": {
+    "month_1": {
+      "observable_cohorts": 11,
+      "eligible_customers": 3974,
+      "retained_customers": 940,
+      "weighted_retention_rate": 0.236537
+    },
+    "month_2": {
+      "observable_cohorts": 10,
+      "eligible_customers": 3616,
+      "retained_customers": 901,
+      "weighted_retention_rate": 0.24917
+    },
+    "month_3": {
+      "observable_cohorts": 9,
+      "eligible_customers": 3317,
+      "retained_customers": 893,
+      "weighted_retention_rate": 0.269219
+    }
+  },
+  "matched_retention_month_1_to_3": [
+    {
+      "month_number": 1,
+      "matched_cohorts": 9,
+      "eligible_customers": 3317,
+      "retained_customers": 784,
+      "matched_retention_rate": 0.236358
+    },
+    {
+      "month_number": 2,
+      "matched_cohorts": 9,
+      "eligible_customers": 3317,
+      "retained_customers": 811,
+      "matched_retention_rate": 0.244498
+    },
+    {
+      "month_number": 3,
+      "matched_cohorts": 9,
+      "eligible_customers": 3317,
+      "retained_customers": 893,
+      "matched_retention_rate": 0.269219
+    }
+  ],
+  "cohort_window": {
+    "first_cohort": "2010-12",
+    "last_complete_cohort": "2011-11",
+    "last_complete_activity_month": "2011-11",
+    "excluded_partial_month": "2011-12"
+  },
+  "highest_repeat_rate_markets_minimum_30_customers": [
+    {
+      "market": "Germany",
+      "identified_customers": 94,
+      "repeat_customers": 68,
+      "repeat_purchase_rate": 0.723404,
+      "identified_revenue_gbp": 228678.4,
+      "repeat_customer_revenue_share": 0.940134,
+      "has_minimum_30_customers": 1
+    },
+    {
+      "market": "France",
+      "identified_customers": 87,
+      "repeat_customers": 59,
+      "repeat_purchase_rate": 0.678161,
+      "identified_revenue_gbp": 208934.31,
+      "repeat_customer_revenue_share": 0.958573,
+      "has_minimum_30_customers": 1
+    },
+    {
+      "market": "United Kingdom",
+      "identified_customers": 3920,
+      "repeat_customers": 2570,
+      "repeat_purchase_rate": 0.655612,
+      "identified_revenue_gbp": 7285024.64,
+      "repeat_customer_revenue_share": 0.928785,
+      "has_minimum_30_customers": 1
+    }
+  ],
+  "checks": {
+    "month_zero_retention_is_one": true,
+    "retention_rates_are_bounded": true,
+    "market_customer_counts_reconcile": true,
+    "matched_retention_uses_one_customer_base": true,
+    "customer_export_is_anonymized": true
+  },
+  "caveats": [
+    "Overall repeat purchase is observation-window dependent; recent cohorts have less time to repeat.",
+    "Market is assigned from the customer's first effective order.",
+    "Retention excludes the partial month 2011-12 from cohort and activity windows.",
+    "Small markets should not be ranked without a minimum customer base.",
+    "Weighted month-number rates use all observable cohorts at each offset; use the matched month 1-3 table for like-for-like comparison."
+  ]
+}

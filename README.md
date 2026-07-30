@@ -11,7 +11,7 @@
 | 第 1 天 | 数据理解、字段字典、质量概览、指标口径 | 已完成 |
 | 第 2 天 | SQLite 数据库、清洗视图、订单宽表 | 已完成 |
 | 第 3 天 | 核心 KPI、贡献分析、月度异常拆解 | 已完成 |
-| 第 4 天 | Cohort 留存与复购 | 待完成 |
+| 第 4 天 | Cohort 留存与复购 | 已完成 |
 | 第 5 天 | RFM 客户分群 | 待完成 |
 | 第 6 天 | 三页业务看板与结论 | 待完成 |
 | 第 7 天 | Notebook、完整文档、一页 PDF 与最终验收 | 待完成 |
@@ -120,12 +120,28 @@ UCI 页面展示“Has Missing Values? No”，但下载文件的实测结果显
 - [`results/day3_findings.md`](results/day3_findings.md)
 - [`results/day3_kpi_summary.json`](results/day3_kpi_summary.json)
 
+## 第 4 天留存与复购摘要
+
+- 可识别客户观察期复购率为 65.58%（2,845 / 4,338）。
+- 复购客户贡献可识别客户销售额的 93.09%。
+- 在同一组具有完整三个月观察窗的 3,317 名客户上，首购后第 1、2、3 月留存分别为 23.64%、24.45%、26.92%。
+- 这里的留存是“当月是否购买”，不是连续存活率，因此后月可以高于前月。
+- 客户量至少 30 的市场中，德国、法国、英国复购率分别为 72.34%、67.82%、65.56%。
+- Cohort 计算排除只覆盖前 9 天的 2011-12；市场按首次有效订单归属。
+
+实现与完整发现：
+
+- [`sql/04_cohort_retention.sql`](sql/04_cohort_retention.sql)
+- [`results/day4_findings.md`](results/day4_findings.md)
+- [`results/day4_retention_summary.json`](results/day4_retention_summary.json)
+
 ## 快速开始
 
 ```powershell
 python scripts/01_data_understanding.py
 python scripts/02_build_database.py
 python scripts/03_run_kpis.py
+python scripts/04_run_retention.py
 ```
 
 脚本默认读取 `data/raw/Online Retail.xlsx`，并在 `results/` 生成可审计的数据质量结果。
