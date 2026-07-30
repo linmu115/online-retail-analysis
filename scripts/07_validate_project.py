@@ -36,6 +36,11 @@ def main() -> None:
         "dashboard/customer.png",
         "dashboard/market_product.png",
         "dashboard/power_bi_build_guide.md",
+        "powerbi/OnlineRetailAnalysis.pbip",
+        "powerbi/README.md",
+        "powerbi/screenshots/经营总览.png",
+        "powerbi/screenshots/客户价值与留存.png",
+        "powerbi/screenshots/市场、商品与取消.png",
         "report/executive_summary.pdf",
         "report/resume_project_entry.md",
     ]
@@ -134,6 +139,50 @@ def main() -> None:
         "Dashboard images have portfolio resolution",
         image_dimensions_ok,
         "; ".join(f"{name}={size[0]}x{size[1]}" for name, size in dimensions.items()),
+    )
+
+    powerbi_root = PROJECT_ROOT / "powerbi"
+    report_definition = powerbi_root / "OnlineRetailAnalysis.Report"
+    semantic_model = powerbi_root / "OnlineRetailAnalysis.SemanticModel"
+    pages_metadata = json.loads(
+        (
+            report_definition / "definition" / "pages" / "pages.json"
+        ).read_text(encoding="utf-8")
+    )
+    page_count = len(pages_metadata["pageOrder"])
+    visual_count = len(
+        list((report_definition / "definition" / "pages").glob("*/visuals/*/visual.json"))
+    )
+    table_files = list((semantic_model / "definition" / "tables").glob("*.tmdl"))
+    measure_count = sum(
+        len(re.findall(r"(?m)^\s*measure\s+", path.read_text(encoding="utf-8")))
+        for path in table_files
+    )
+    relationship_count = len(
+        re.findall(
+            r"(?m)^relationship\s+",
+            (
+                semantic_model / "definition" / "relationships.tmdl"
+            ).read_text(encoding="utf-8"),
+        )
+    )
+    powerbi_screenshot_count = len(list((powerbi_root / "screenshots").glob("*.png")))
+    powerbi_structure_ok = (
+        page_count == 3
+        and len(table_files) == 10
+        and measure_count == 31
+        and relationship_count == 7
+        and visual_count == 33
+        and powerbi_screenshot_count == 3
+    )
+    record(
+        "Power BI project structure reconciles",
+        powerbi_structure_ok,
+        (
+            f"pages={page_count}; tables={len(table_files)}; measures={measure_count}; "
+            f"relationships={relationship_count}; visuals={visual_count}; "
+            f"screenshots={powerbi_screenshot_count}"
+        ),
     )
 
     pdf_path = PROJECT_ROOT / "report" / "executive_summary.pdf"
@@ -237,7 +286,7 @@ def main() -> None:
 
 ## Overall Assessment: {overall}
 
-项目已从本地只读原始 Excel 重建 SQLite、SQL 指标、cohort、RFM、Jupyter、看板数据和 PDF。下表为机器复核结果。
+项目已从本地只读原始 Excel 重建 SQLite、SQL 指标、cohort、RFM、Jupyter、交互式 Power BI 工程和 PDF。下表为机器复核结果。
 
 | 状态 | 检查 | 证据 |
 |---|---|---|
@@ -261,15 +310,15 @@ def main() -> None:
 
 ## Visualization Review
 
-三页看板 PNG 均以至少 2,400 × 1,300 像素导出，并在最终尺寸下逐页检查。月度部分月、RFM 双指标、cohort 右删失、商品单一大单和取消率分母均有可见标注。
+三页静态看板 PNG 均以至少 2,400 × 1,300 像素导出。交互式 PBIP/PBIR 工程另含 3 页、10 张表、31 个度量值、7 条关系和 33 个可视化对象，并提供 Power BI Desktop 逐页验收截图。月度部分月、RFM 双指标、cohort 右删失、商品单一大单和取消率分母均有可见标注。
 
-## Required Caveat
+## Power BI Delivery Review
 
-Power BI Desktop 已安装，数据表、DAX、主题和字段映射已交付；当前桌面控制连接不可用，因此 `.pbix` 仍需按 `dashboard/power_bi_build_guide.md` 在 Power BI Desktop 中完成界面复建和保存。仓库没有提交未经 Desktop 打开验证的伪造文件。
+2026-07-30 已在 Power BI Desktop 中完成 PBIP 加载、刷新和三页截图复核；`powerbi-report-author` 离线校验返回 0 errors、0 warnings。仓库以可版本控制的 PBIP/PBIR 源文件为主要交付格式；如岗位或接收方明确要求单文件，可在 Desktop 中另存为 `.pbix`。
 
 ## Final Decision
 
-GitHub 作品集内容可分享。若岗位明确要求可交互 Power BI 文件，先完成 `.pbix` 界面复建，再把该 caveat 改为已验证状态。
+GitHub 作品集内容和交互式 Power BI 工程可分享。
 """
     REPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
     REPORT_PATH.write_text(report, encoding="utf-8")

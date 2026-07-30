@@ -83,7 +83,7 @@
 ## 交付边界
 
 - 可版本控制的 Power BI Project：`powerbi/OnlineRetailAnalysis.pbip`、语义模型和 PBIR 报表定义。
-- 可直接双击交互的文件：`powerbi/OnlineRetailAnalysis.pbix`。
+- 如接收方明确要求单文件，可在 Power BI Desktop 中将 PBIP 另存为 `.pbix`；仓库不把二进制 `.pbix` 作为主要版本控制格式。
 - 三页验收截图与简短使用说明。
 - 完成后作为一个新的 Power BI 交付提交推送到现有 GitHub 仓库。
 

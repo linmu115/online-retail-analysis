@@ -12,4 +12,4 @@ PDF 使用 A4 横向单页，已通过 Poppler 渲染并检查字体、图表、
 
 - `executive_summary_charts.png`：PDF 中使用的可复现图表。
 - `resume_project_entry.md`：基于真实计算结果撰写的简历项目条目。
-- `validation_report.md`：最终机器校验、方法检查与 Power BI caveat。
+- `validation_report.md`：最终机器校验、方法检查与 Power BI 交付复核。

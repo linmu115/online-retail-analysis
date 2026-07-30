@@ -20,12 +20,12 @@
 
 ## Power BI 交付
 
-- 本机已安装 Power BI Desktop x64 `2.156.951.0`。
+- [`../powerbi/OnlineRetailAnalysis.pbip`](../powerbi/OnlineRetailAnalysis.pbip)：已在 Power BI Desktop 中加载、刷新并逐页复核的三页交互式报告。
+- [`../powerbi/README.md`](../powerbi/README.md)：打开方式、模型规模、复现与单文件导出说明。
 - `data/`：8 张可直接导入的事实/维度/汇总表，客户 ID 已匿名化。
 - `measures.dax`：核心度量值。
 - `theme.json`：看板主题。
-- `power_bi_build_guide.md`：数据类型、关系、三页视觉字段映射和验收步骤。
+- `power_bi_build_guide.md`：保留的手工复建与字段映射参考。
 - `chart_map.md`：图表问题、字段、支撑结论和配色策略。
 
-当前桌面控制连接不可用，因此仓库不包含未经 Power BI Desktop 实际打开验证的伪造 `.pbix`。按照搭建指南复建后，将文件保存为 `online_retail_analysis.pbix` 即可。
-
+仓库以可版本控制的 PBIP/PBIR 源文件为主要交付格式；如需单文件，可在 Power BI Desktop 中另存为 `.pbix`。
