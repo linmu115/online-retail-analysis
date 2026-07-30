@@ -27,3 +27,4 @@ relationship CancellationCountry_DimCountry
 relationship DimCustomers_RFMSegments
 	fromColumn: DimCustomers.rfm_segment
 	toColumn: RFMSegments.rfm_segment
+

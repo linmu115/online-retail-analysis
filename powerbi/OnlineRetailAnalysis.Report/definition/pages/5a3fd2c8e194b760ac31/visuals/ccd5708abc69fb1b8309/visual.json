@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
   "name": "ccd5708abc69fb1b8309",
   "position": {
     "x": 32,
@@ -13,6 +13,25 @@
     "visualType": "pivotTable",
     "query": {
       "queryState": {
+        "Columns": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CohortRetention"
+                    }
+                  },
+                  "Property": "month_number"
+                }
+              },
+              "queryRef": "CohortRetention.month_number",
+              "nativeQueryRef": "第 N 月",
+              "active": true
+            }
+          ]
+        },
         "Rows": {
           "projections": [
             {
@@ -27,7 +46,8 @@
                 }
               },
               "queryRef": "CohortRetention.cohort_month",
-              "nativeQueryRef": "首购月份"
+              "nativeQueryRef": "首购月份",
+              "active": true
             }
           ]
         },
@@ -46,24 +66,6 @@
               },
               "queryRef": "CohortRetention.Cohort Retention",
               "nativeQueryRef": "留存率"
-            }
-          ]
-        },
-        "Columns": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "CohortRetention"
-                    }
-                  },
-                  "Property": "month_number"
-                }
-              },
-              "queryRef": "CohortRetention.month_number",
-              "nativeQueryRef": "第 N 月"
             }
           ]
         }

@@ -96,3 +96,4 @@ table FactOrders
 				    Typed = Table.TransformColumnTypes(Promoted, {{"invoice_no", type text}, {"invoice_date", type datetime}, {"invoice_month", type date}, {"customer_key", type text}, {"country", type text}, {"line_item_count", Int64.Type}, {"distinct_product_count", Int64.Type}, {"units", Int64.Type}, {"revenue_gbp", Currency.Type}}, "en-GB")
 				in
 				    Typed
+

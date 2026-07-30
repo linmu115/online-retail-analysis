@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
   "name": "932c522761d7b024b78f",
   "position": {
     "x": 32,
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "DimCountry.country",
-              "nativeQueryRef": "国家"
+              "nativeQueryRef": "国家",
+              "active": true
             }
           ]
         },
@@ -145,8 +146,7 @@
             },
             "direction": "Descending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {

@@ -116,3 +116,4 @@ table MonthlyKPI
 				    Typed = Table.TransformColumnTypes(Promoted, {{"invoice_month", type date}, {"revenue_gbp", Currency.Type}, {"order_count", Int64.Type}, {"average_order_value_gbp", Currency.Type}, {"active_customers", Int64.Type}, {"anonymous_orders", Int64.Type}, {"units", Int64.Type}, {"is_complete_month", type logical}, {"revenue_change_gbp", Currency.Type}, {"revenue_change_rate", Percentage.Type}}, "en-GB")
 				in
 				    Typed
+

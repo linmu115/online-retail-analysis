@@ -58,3 +58,4 @@ table CohortRetention
 				    Typed = Table.TransformColumnTypes(Promoted, {{"cohort_month", type date}, {"month_number", Int64.Type}, {"activity_month", type date}, {"cohort_size", Int64.Type}, {"retained_customers", Int64.Type}, {"retention_rate", Percentage.Type}}, "en-GB")
 				in
 				    Typed
+

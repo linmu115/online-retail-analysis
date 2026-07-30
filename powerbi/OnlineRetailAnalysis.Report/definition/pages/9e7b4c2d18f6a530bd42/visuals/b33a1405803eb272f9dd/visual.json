@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
   "name": "b33a1405803eb272f9dd",
   "position": {
     "x": 656,
@@ -29,24 +29,6 @@
               "queryRef": "ProductSummary.description",
               "nativeQueryRef": "商品",
               "active": true
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "ProductSummary"
-                    }
-                  },
-                  "Property": "Product Revenue"
-                }
-              },
-              "queryRef": "ProductSummary.Product Revenue",
-              "nativeQueryRef": "销售额"
             }
           ]
         },
@@ -100,6 +82,24 @@
               "nativeQueryRef": "活跃客户数"
             }
           ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ProductSummary"
+                    }
+                  },
+                  "Property": "Product Revenue"
+                }
+              },
+              "queryRef": "ProductSummary.Product Revenue",
+              "nativeQueryRef": "销售额"
+            }
+          ]
         }
       },
       "sortDefinition": {
@@ -117,8 +117,7 @@
             },
             "direction": "Descending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {

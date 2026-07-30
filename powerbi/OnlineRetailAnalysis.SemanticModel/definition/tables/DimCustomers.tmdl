@@ -140,3 +140,4 @@ table DimCustomers
 				    Typed = Table.TransformColumnTypes(Promoted, {{"customer_key", type text}, {"primary_country", type text}, {"country_count", Int64.Type}, {"snapshot_date", type date}, {"recency_days", Int64.Type}, {"frequency_orders", Int64.Type}, {"monetary_gbp", Currency.Type}, {"first_order_at", type datetime}, {"last_order_at", type datetime}, {"recency_score", Int64.Type}, {"frequency_score", Int64.Type}, {"monetary_score", Int64.Type}, {"rfm_code", type text}, {"rfm_segment", type text}}, "en-GB")
 				in
 				    Typed
+

@@ -22,3 +22,4 @@ table DimCountry
 				    DistinctRows = Table.Distinct(Selected)
 				in
 				    DistinctRows
+

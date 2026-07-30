@@ -55,3 +55,4 @@ table CancellationCountry
 				    Typed = Table.TransformColumnTypes(Promoted, {{"country", type text}, {"all_identifiable_orders", Int64.Type}, {"cancelled_orders", Int64.Type}, {"cancellation_rate", Percentage.Type}}, "en-GB")
 				in
 				    Typed
+

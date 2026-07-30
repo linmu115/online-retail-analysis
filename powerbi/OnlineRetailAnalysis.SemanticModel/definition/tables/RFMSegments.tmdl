@@ -122,3 +122,4 @@ table RFMSegments
 				    Typed = Table.TransformColumnTypes(Promoted, {{"rfm_segment", type text}, {"customer_count", Int64.Type}, {"customer_share", Percentage.Type}, {"revenue_gbp", Currency.Type}, {"revenue_share", Percentage.Type}, {"average_recency_days", type number}, {"average_frequency_orders", type number}, {"average_monetary_gbp", Currency.Type}, {"repeat_customers", Int64.Type}, {"repeat_purchase_rate", Percentage.Type}, {"cancelled_orders", Int64.Type}, {"effective_orders", Int64.Type}, {"customer_order_cancellation_rate", Percentage.Type}, {"segment_sort_order", Int64.Type}}, "en-GB")
 				in
 				    Typed
+

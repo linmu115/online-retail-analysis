@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
   "name": "3726e253e05609838f6d",
   "position": {
     "x": 1280,
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "RFMSegments.rfm_segment",
-              "nativeQueryRef": "RFM 客群"
+              "nativeQueryRef": "RFM 客群",
+              "active": true
             }
           ]
         }
@@ -47,8 +48,7 @@
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {

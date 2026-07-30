@@ -83,3 +83,4 @@ table CountrySummary
 				    Typed = Table.TransformColumnTypes(Promoted, {{"country", type text}, {"market_scope", type text}, {"revenue_gbp", Currency.Type}, {"order_count", Int64.Type}, {"active_customers", Int64.Type}, {"units", Int64.Type}, {"revenue_share", Percentage.Type}, {"revenue_rank", Int64.Type}}, "en-GB")
 				in
 				    Typed
+

@@ -6,7 +6,7 @@ model OnlineRetailAnalysis
 		legacyRedirects
 		returnErrorValuesAsNull
 
-annotation PBI_ProTooling = ["MCP-PBIModeling"]
+annotation PBI_ProTooling = ["MCP-PBIModeling","DevMode"]
 
 ref table FactOrders
 ref table DimCustomers
@@ -18,3 +18,4 @@ ref table RFMSegments
 ref table CancellationCountry
 ref table DimMonth
 ref table DimCountry
+

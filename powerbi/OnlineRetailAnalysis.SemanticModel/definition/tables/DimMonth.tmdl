@@ -45,3 +45,4 @@ table DimMonth
 				    Reordered = Table.ReorderColumns(AddedStatus, {"month_start", "month_label", "is_complete_month", "period_status"})
 				in
 				    Reordered
+

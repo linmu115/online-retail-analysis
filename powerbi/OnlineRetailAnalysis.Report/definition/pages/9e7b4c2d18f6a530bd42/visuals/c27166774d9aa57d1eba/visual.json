@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
   "name": "c27166774d9aa57d1eba",
   "position": {
     "x": 1280,
@@ -29,42 +29,6 @@
               "queryRef": "DimCountry.country",
               "nativeQueryRef": "国家",
               "active": true
-            }
-          ]
-        },
-        "X": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "CancellationCountry"
-                    }
-                  },
-                  "Property": "Identifiable Orders"
-                }
-              },
-              "queryRef": "CancellationCountry.Identifiable Orders",
-              "nativeQueryRef": "可识别订单"
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "CancellationCountry"
-                    }
-                  },
-                  "Property": "Cancellation Rate"
-                }
-              },
-              "queryRef": "CancellationCountry.Cancellation Rate",
-              "nativeQueryRef": "取消率"
             }
           ]
         },
@@ -101,6 +65,43 @@
               },
               "queryRef": "CancellationCountry.Cancelled Orders",
               "nativeQueryRef": "取消订单"
+            }
+          ]
+        },
+        "X": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CancellationCountry"
+                    }
+                  },
+                  "Property": "Identifiable Orders"
+                }
+              },
+              "queryRef": "CancellationCountry.Identifiable Orders",
+              "nativeQueryRef": "可识别订单",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CancellationCountry"
+                    }
+                  },
+                  "Property": "Cancellation Rate"
+                }
+              },
+              "queryRef": "CancellationCountry.Cancellation Rate",
+              "nativeQueryRef": "取消率"
             }
           ]
         }

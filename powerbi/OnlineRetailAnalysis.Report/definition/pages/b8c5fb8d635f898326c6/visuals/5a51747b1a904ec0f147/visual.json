@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
   "name": "5a51747b1a904ec0f147",
   "position": {
     "x": 1280,
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "DimMonth.month_label",
-              "nativeQueryRef": "月份"
+              "nativeQueryRef": "月份",
+              "active": true
             }
           ]
         }
@@ -47,8 +48,7 @@
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {
