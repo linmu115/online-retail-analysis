@@ -12,7 +12,7 @@
 | 第 2 天 | SQLite 数据库、清洗视图、订单宽表 | 已完成 |
 | 第 3 天 | 核心 KPI、贡献分析、月度异常拆解 | 已完成 |
 | 第 4 天 | Cohort 留存与复购 | 已完成 |
-| 第 5 天 | RFM 客户分群 | 待完成 |
+| 第 5 天 | RFM 客户分群 | 已完成 |
 | 第 6 天 | 三页业务看板与结论 | 待完成 |
 | 第 7 天 | Notebook、完整文档、一页 PDF 与最终验收 | 待完成 |
 
@@ -135,6 +135,21 @@ UCI 页面展示“Has Missing Values? No”，但下载文件的实测结果显
 - [`results/day4_findings.md`](results/day4_findings.md)
 - [`results/day4_retention_summary.json`](results/day4_retention_summary.json)
 
+## 第 5 天 RFM 摘要
+
+- RFM 观察日为 2011-12-10，所有 4,338 个可识别客户均唯一分群。
+- 896 名 Champions 占客户 20.65%，贡献可识别客户收入的 63.40%。
+- 532 名 High Value At Risk 贡献 £963,814.86，平均 142.73 天未购买。
+- 474 名 Potential 平均 16.59 天未购买，已有 2.42 个有效订单，是首购后培育对象。
+- 1,226 名 Hibernating 占客户 28.26%，但只贡献 4.53% 收入，适合低成本自动化触达。
+- Champions 的客户订单取消率为 17.37%，保护核心客户时应同时排查取消体验。
+
+实现、分群规则与完整发现：
+
+- [`sql/05_rfm.sql`](sql/05_rfm.sql)
+- [`results/day5_findings.md`](results/day5_findings.md)
+- [`results/day5_rfm_summary.json`](results/day5_rfm_summary.json)
+
 ## 快速开始
 
 ```powershell
@@ -142,6 +157,7 @@ python scripts/01_data_understanding.py
 python scripts/02_build_database.py
 python scripts/03_run_kpis.py
 python scripts/04_run_retention.py
+python scripts/05_run_rfm.py
 ```
 
 脚本默认读取 `data/raw/Online Retail.xlsx`，并在 `results/` 生成可审计的数据质量结果。

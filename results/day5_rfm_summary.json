@@ -1,0 +1,153 @@
+{
+  "snapshot_date": "2011-12-10",
+  "identified_customers": 4338,
+  "identified_revenue_gbp": 8887208.89,
+  "segments": [
+    {
+      "rfm_segment": "Champions",
+      "customer_count": 896,
+      "customer_share": 0.206547,
+      "revenue_gbp": 5634257.81,
+      "revenue_share": 0.633974,
+      "average_recency_days": 12.51,
+      "average_frequency_orders": 11.59,
+      "average_monetary_gbp": 6288.23,
+      "repeat_customers": 896,
+      "repeat_purchase_rate": 1.0,
+      "cancelled_orders": 2183,
+      "effective_orders": 10383,
+      "customer_order_cancellation_rate": 0.173723
+    },
+    {
+      "rfm_segment": "Loyal",
+      "customer_count": 389,
+      "customer_share": 0.089673,
+      "revenue_gbp": 855648.12,
+      "revenue_share": 0.096279,
+      "average_recency_days": 38.66,
+      "average_frequency_orders": 5.82,
+      "average_monetary_gbp": 2199.61,
+      "repeat_customers": 389,
+      "repeat_purchase_rate": 1.0,
+      "cancelled_orders": 421,
+      "effective_orders": 2265,
+      "customer_order_cancellation_rate": 0.156739
+    },
+    {
+      "rfm_segment": "Potential",
+      "customer_count": 474,
+      "customer_share": 0.109267,
+      "revenue_gbp": 573687.17,
+      "revenue_share": 0.064552,
+      "average_recency_days": 16.59,
+      "average_frequency_orders": 2.42,
+      "average_monetary_gbp": 1210.31,
+      "repeat_customers": 474,
+      "repeat_purchase_rate": 1.0,
+      "cancelled_orders": 200,
+      "effective_orders": 1148,
+      "customer_order_cancellation_rate": 0.148368
+    },
+    {
+      "rfm_segment": "New Customers",
+      "customer_count": 230,
+      "customer_share": 0.05302,
+      "revenue_gbp": 74188.86,
+      "revenue_share": 0.008348,
+      "average_recency_days": 19.07,
+      "average_frequency_orders": 1.0,
+      "average_monetary_gbp": 322.56,
+      "repeat_customers": 0,
+      "repeat_purchase_rate": 0.0,
+      "cancelled_orders": 22,
+      "effective_orders": 230,
+      "customer_order_cancellation_rate": 0.087302
+    },
+    {
+      "rfm_segment": "High Value At Risk",
+      "customer_count": 532,
+      "customer_share": 0.122637,
+      "revenue_gbp": 963814.86,
+      "revenue_share": 0.10845,
+      "average_recency_days": 142.73,
+      "average_frequency_orders": 3.7,
+      "average_monetary_gbp": 1811.68,
+      "repeat_customers": 479,
+      "repeat_purchase_rate": 0.900376,
+      "cancelled_orders": 366,
+      "effective_orders": 1966,
+      "customer_order_cancellation_rate": 0.156947
+    },
+    {
+      "rfm_segment": "Needs Attention",
+      "customer_count": 591,
+      "customer_share": 0.136238,
+      "revenue_gbp": 383383.21,
+      "revenue_share": 0.043139,
+      "average_recency_days": 51.33,
+      "average_frequency_orders": 1.71,
+      "average_monetary_gbp": 648.7,
+      "repeat_customers": 301,
+      "repeat_purchase_rate": 0.509306,
+      "cancelled_orders": 162,
+      "effective_orders": 1008,
+      "customer_order_cancellation_rate": 0.138462
+    },
+    {
+      "rfm_segment": "Hibernating",
+      "customer_count": 1226,
+      "customer_share": 0.282619,
+      "revenue_gbp": 402228.86,
+      "revenue_share": 0.045259,
+      "average_recency_days": 211.2,
+      "average_frequency_orders": 1.25,
+      "average_monetary_gbp": 328.08,
+      "repeat_customers": 306,
+      "repeat_purchase_rate": 0.249592,
+      "cancelled_orders": 264,
+      "effective_orders": 1532,
+      "customer_order_cancellation_rate": 0.146993
+    }
+  ],
+  "decision_signals": {
+    "champions": {
+      "customers": 896,
+      "customer_share": 0.206547,
+      "revenue_gbp": 5634257.81,
+      "revenue_share": 0.633974
+    },
+    "high_value_at_risk": {
+      "customers": 532,
+      "revenue_gbp": 963814.86,
+      "average_recency_days": 142.73
+    },
+    "potential": {
+      "customers": 474,
+      "revenue_gbp": 573687.17
+    },
+    "hibernating": {
+      "customers": 1226,
+      "customer_share": 0.282619,
+      "revenue_gbp": 402228.86
+    }
+  },
+  "scoring": {
+    "method": "PERCENT_RANK quintile bands with tied values sharing a percentile",
+    "recency": "lower days is better; score 5 is best",
+    "frequency": "more effective invoices is better; score 5 is best",
+    "monetary": "more effective revenue is better; score 5 is best"
+  },
+  "checks": {
+    "one_row_per_customer": true,
+    "every_customer_has_one_segment": true,
+    "segment_customer_counts_reconcile": true,
+    "segment_revenue_reconciles": true,
+    "customer_export_is_anonymized": true
+  },
+  "caveats": [
+    "RFM describes observed behavior and does not prove future value.",
+    "Monetary is sales revenue, not profit or contribution margin.",
+    "Snapshot date is one day after the final observed transaction.",
+    "Anonymous orders cannot enter RFM."
+  ]
+}
