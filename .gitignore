@@ -21,3 +21,6 @@ Thumbs.db
 # Temporary rendering files.
 tmp/
 
+# Power BI local caches and per-user settings.
+**/.pbi/
+**/localSettings.json

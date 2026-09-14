@@ -1,0 +1,25 @@
+/// Shared country dimension for order, market and cancellation tables.
+table DimCountry
+	lineageTag: d8cb74c5-27b2-453e-abf4-1899539f8536
+
+	column country
+		dataType: string
+		isKey
+		isNullable: false
+		lineageTag: a338c7b7-c623-475a-9116-8d176e006e69
+		dataCategory: Country
+		summarizeBy: none
+		sourceColumn: country
+
+	partition DimCountry = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:/Internship/online-retail-analysis/dashboard/data/CountrySummary.csv"), [Delimiter=",", Columns=8, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"country", type text}}, "en-GB"),
+				    Selected = Table.SelectColumns(Typed, {"country"}),
+				    DistinctRows = Table.Distinct(Selected)
+				in
+				    DistinctRows
+

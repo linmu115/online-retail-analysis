@@ -1,0 +1,152 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 50,
+            "y": 357.18096703011088
+          },
+          "nodeIndex": "CancellationCountry",
+          "nodeLineageTag": "a362de27-2f87-4a5d-a3a4-0c3a93b37044",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1387.0873501439969,
+            "y": 618.63077485896486
+          },
+          "nodeIndex": "CohortRetention",
+          "nodeLineageTag": "8f6ee7e5-d0e5-4a36-b70a-8d9f9c0944b0",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 97.454991145955447,
+            "y": 658.693357045856
+          },
+          "nodeIndex": "CountrySummary",
+          "nodeLineageTag": "f71b5817-e6c6-4171-82ea-a9cd41b7b50d",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 371.451338468091,
+            "y": 502.00712694923584
+          },
+          "nodeIndex": "DimCountry",
+          "nodeLineageTag": "d8cb74c5-27b2-453e-abf4-1899539f8536",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 745.78531811675623,
+            "y": 303.71399282936216
+          },
+          "nodeIndex": "DimCustomers",
+          "nodeLineageTag": "7e0a218a-1683-45dc-9ea1-9968f5d2ebbe",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 866.06957766627363,
+            "y": 957.06697270758571
+          },
+          "nodeIndex": "DimMonth",
+          "nodeLineageTag": "55d84e6e-2e6c-456f-9be9-5b2a7ca073a8",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 579.01771329911128,
+            "y": 657.46392154227362
+          },
+          "nodeIndex": "FactOrders",
+          "nodeLineageTag": "fb5f1cbd-7450-437b-a6cd-c1cfbc9ca72c",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1153.0873501439969,
+            "y": 1135.2615497179297
+          },
+          "nodeIndex": "MonthlyKPI",
+          "nodeLineageTag": "efce085d-65d9-4587-9471-fe4f4fd2e8fd",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1671.0873501439969,
+            "y": 592.63077485896486
+          },
+          "nodeIndex": "ProductSummary",
+          "nodeLineageTag": "b5b5878a-ac79-4505-823b-77af6f9b6f45",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 938.3113450552861,
+            "y": -50
+          },
+          "nodeIndex": "RFMSegments",
+          "nodeLineageTag": "2cd8ecea-a4a6-4efc-b0fe-f8f77a5252e8",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "所有表",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "所有表",
+  "defaultDiagram": "所有表"
+}

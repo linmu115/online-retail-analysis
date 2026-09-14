@@ -1,6 +1,6 @@
 # Power BI Desktop 搭建指南
 
-本机已安装 Microsoft Power BI Desktop x64 `2.156.951.0`。由于当前自动桌面控制连接不可用，仓库不虚构一个未经 Power BI 打开验证的 `.pbix`；这里提供完整数据模型、DAX、主题、字段映射和三页成品预览，按以下步骤可在 Power BI Desktop 中复建并保存为 `online_retail_analysis.pbix`。
+> 当前仓库已经交付并验证完整的 [`../powerbi/OnlineRetailAnalysis.pbip`](../powerbi/OnlineRetailAnalysis.pbip)，无需再按本指南手工复建。本文件保留为数据模型、DAX、字段映射和人工验收参考。
 
 ## 1. 导入数据
 
@@ -61,7 +61,6 @@
 - 页面画布使用 16:9；背景 `#F6F8FB`，卡片白色。
 - 每页只回答 1-2 个业务问题，标题保持中性描述，结论放在页底说明框。
 - 检查卡片和图表总额能与 `results/day3_kpi_summary.json`、`day4_retention_summary.json`、`day5_rfm_summary.json` 对账。
-- 保存 `.pbix` 后导出三页 PNG，与仓库中的 `overview.png`、`customer.png`、`market_product.png` 进行视觉核对。
+- 打开 PBIP、刷新后导出三页 PNG，与仓库中的 `overview.png`、`customer.png`、`market_product.png` 进行视觉核对；如接收方要求单文件，再另存为 `.pbix`。
 
-微软当前文档说明 PBIP/PBIR 项目只能由 Power BI Desktop 创建或转换；因此本项目不手工伪造未经 Desktop 验证的项目文件。
-
+完整 PBIP/PBIR 工程已通过结构校验和 Power BI Desktop 逐页复核。

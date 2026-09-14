@@ -1,0 +1,86 @@
+/// One row per country/market for revenue and customer ranking.
+table CountrySummary
+	lineageTag: f71b5817-e6c6-4171-82ea-a9cd41b7b50d
+
+	measure 'Country Revenue' = SUM ( CountrySummary[revenue_gbp] )
+		formatString: £#,0.00;(£#,0.00)
+		displayFolder: 市场
+		lineageTag: c7ef1988-b44c-48cd-9d5b-c24a6cc3b26d
+
+	measure 'UK Revenue Share' = DIVIDE ( CALCULATE ( [Country Revenue], REMOVEFILTERS ( DimCountry ), DimCountry[country] = "United Kingdom" ), CALCULATE ( [Country Revenue], REMOVEFILTERS ( DimCountry ) ) )
+		formatString: 0.00%
+		displayFolder: 市场
+		lineageTag: 14e17987-3ff9-4911-bad0-7d88181f212d
+
+	measure 'Cross-Border Revenue' = CALCULATE ( [Country Revenue], REMOVEFILTERS ( DimCountry ), CountrySummary[market_scope] = "cross_border" )
+		formatString: £#,0.00;(£#,0.00)
+		displayFolder: 市场
+		lineageTag: d4562c38-fe69-44db-a23b-c4db630e4a07
+
+	column country
+		dataType: string
+		isKey
+		isNullable: false
+		lineageTag: c9359225-7c54-41f4-a9c3-1cd73c9c13fe
+		summarizeBy: none
+		sourceColumn: country
+
+	column market_scope
+		dataType: string
+		isNullable: false
+		lineageTag: 8ceb941a-ddcc-404d-810f-13f9b2e868de
+		summarizeBy: none
+		sourceColumn: market_scope
+
+	column revenue_gbp
+		dataType: decimal
+		isNullable: false
+		formatString: £#,0.00;(£#,0.00)
+		lineageTag: 3bc8053b-af66-417b-b222-7fd9265aa212
+		sourceColumn: revenue_gbp
+
+	column order_count
+		dataType: int64
+		isNullable: false
+		formatString: #,0
+		lineageTag: a0144167-e9ba-4982-8255-033916bd92c2
+		sourceColumn: order_count
+
+	column active_customers
+		dataType: int64
+		isNullable: false
+		formatString: #,0
+		lineageTag: ea3d9e02-f71a-4143-9d35-bc4fd38f1e80
+		sourceColumn: active_customers
+
+	column units
+		dataType: int64
+		isNullable: false
+		formatString: #,0
+		lineageTag: e84f0f87-f836-4386-9b2b-325644e57971
+		sourceColumn: units
+
+	column revenue_share
+		dataType: double
+		isNullable: false
+		formatString: 0.00%
+		lineageTag: 11d007df-216c-48d9-b65d-cf4c80f87e84
+		sourceColumn: revenue_share
+
+	column revenue_rank
+		dataType: int64
+		isNullable: false
+		formatString: #,0
+		lineageTag: da0e1518-4f94-451f-b11d-0e57a4268657
+		sourceColumn: revenue_rank
+
+	partition CountrySummary = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:/Internship/online-retail-analysis/dashboard/data/CountrySummary.csv"), [Delimiter=",", Columns=8, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"country", type text}, {"market_scope", type text}, {"revenue_gbp", Currency.Type}, {"order_count", Int64.Type}, {"active_customers", Int64.Type}, {"units", Int64.Type}, {"revenue_share", Percentage.Type}, {"revenue_rank", Int64.Type}}, "en-GB")
+				in
+				    Typed
+

@@ -1,0 +1,4 @@
+/// Interactive Power BI portfolio model for the UCI Online Retail analysis.
+database
+	compatibilityLevel: 1700
+

@@ -4,7 +4,7 @@
 
 > 如何识别高价值客户、复购薄弱环节和重点市场，为客户运营与商品策略提供建议？
 
-[一页结论 PDF](report/executive_summary.pdf) · [可复现 Jupyter notebook](notebooks/data_quality_and_analysis.ipynb) · [Power BI 搭建指南](dashboard/power_bi_build_guide.md)
+[一页结论 PDF](report/executive_summary.pdf) · [可复现 Jupyter notebook](notebooks/data_quality_and_analysis.ipynb) · [交互式 Power BI 项目](powerbi/OnlineRetailAnalysis.pbip)
 
 ## 结论先行
 
@@ -29,7 +29,7 @@
 
 ![市场、商品与取消](dashboard/market_product.png)
 
-三页图片已逐页检查，无标签重叠或裁切。Power BI Desktop x64 `2.156.951.0` 已安装；仓库包含 8 张可导入表、DAX、主题和逐页字段映射。当前桌面控制连接不可用，因此没有伪造未经 Power BI Desktop 实际打开验证的 `.pbix`。
+三页图片已逐页检查，无标签重叠或裁切。交互式 Power BI 项目已在 Power BI Desktop 中完成加载、刷新与逐页复核，包含 10 张表、31 个度量值、7 条关系、33 个可视化对象及跨图表筛选交互。
 
 ## 业务问题
 
@@ -173,6 +173,7 @@ python scripts/07_validate_project.py
 
 - [可复现 Jupyter notebook](notebooks/data_quality_and_analysis.ipynb)
 - [三页看板及 Power BI 材料](dashboard/README.md)
+- [交互式 Power BI PBIP/PBIR 项目](powerbi/README.md)
 - [一页结论 PDF](report/executive_summary.pdf)
 - [简历项目条目](report/resume_project_entry.md)
 - [最终验收报告](report/validation_report.md)
@@ -184,7 +185,7 @@ python scripts/07_validate_project.py
 - 16.49% 有效销售额无法归属客户，客户结论只代表可识别客户。
 - 缺少成本、利润、流量、广告、渠道和汇率字段。
 - RFM 是历史行为分群，不是未来价值预测模型。
-- Power BI `.pbix` 需要在 Desktop 中按搭建指南完成界面复建和保存。
+- Git 仓库交付可审阅、可版本控制的 PBIP/PBIR 源文件；如需单文件 `.pbix`，可在 Power BI Desktop 中另存为。
 
 ## 七天实施状态
 

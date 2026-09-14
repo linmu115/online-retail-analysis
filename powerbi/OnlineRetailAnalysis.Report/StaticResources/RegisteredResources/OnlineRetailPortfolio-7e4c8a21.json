@@ -1,0 +1,74 @@
+{
+  "$schema": "reportThemeSchema-2.154.json",
+  "name": "OnlineRetailPortfolio-7e4c8a21.json",
+  "dataColors": [
+    "#2F6BFF",
+    "#D6A334",
+    "#E8872B",
+    "#788B42",
+    "#C75B7A",
+    "#5B8CFF",
+    "#3E7CB1",
+    "#8B5CF6",
+    "#0F766E",
+    "#A65D57"
+  ],
+  "good": "#788B42",
+  "neutral": "#D6A334",
+  "bad": "#E8872B",
+  "maximum": "#2F6BFF",
+  "center": "#D6A334",
+  "minimum": "#E6EEFF",
+  "null": "#D0D5DD",
+  "foreground": "#1F2937",
+  "foregroundNeutralSecondary": "#667085",
+  "foregroundNeutralTertiary": "#98A2B3",
+  "background": "#FFFFFF",
+  "backgroundNeutral": "#F6F8FB",
+  "backgroundLight": "#EEF2F7",
+  "tableAccent": "#2F6BFF",
+  "textClasses": {
+    "callout": {
+      "fontSize": 28,
+      "fontFace": "Microsoft YaHei",
+      "color": "#1F2937"
+    },
+    "title": {
+      "fontSize": 12,
+      "fontFace": "Microsoft YaHei",
+      "color": "#1F2937"
+    },
+    "header": {
+      "fontSize": 12,
+      "fontFace": "Microsoft YaHei",
+      "color": "#1F2937"
+    },
+    "label": {
+      "fontSize": 10,
+      "fontFace": "Microsoft YaHei",
+      "color": "#1F2937"
+    }
+  },
+  "visualStyles": {
+    "tableEx": {
+      "*": {
+        "columnHeaders": [
+          {
+            "autoSizeColumnWidth": true,
+            "columnAdjustment": "growToFit"
+          }
+        ]
+      }
+    },
+    "pivotTable": {
+      "*": {
+        "columnHeaders": [
+          {
+            "autoSizeColumnWidth": true,
+            "columnAdjustment": "growToFit"
+          }
+        ]
+      }
+    }
+  }
+}
