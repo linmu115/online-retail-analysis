@@ -199,3 +199,8 @@ python scripts/07_validate_project.py
 | Day 7 | Jupyter、README、PDF、简历条目与全链路验收 | 完成 |
 
 每一天对应一个独立 Git 提交。
+
+
+## 许可协议
+
+本项目的原创内容采用 [MITNC-1.0（MIT + NO CLAUDE）](LICENSE)。第三方代码、数据及其他素材沿用各自的许可条款。
